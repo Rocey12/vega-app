@@ -7,6 +7,7 @@ import {
   TouchableOpacity,
   View,
   type PressableStateCallbackType,
+  type ViewStyle,
 } from 'react-native';
 import Animated, {
   Easing,
@@ -16,6 +17,7 @@ import Animated, {
   useSharedValue,
   withSpring,
   withTiming,
+  type AnimatedStyle,
 } from 'react-native-reanimated';
 import {PosterCornerTag} from './PosterCornerTag';
 import {useM3Colors} from '../theme/M3PaletteContext';
@@ -142,7 +144,7 @@ interface PosterArtworkProps {
   activeAspectRatio: number;
   activeBorderRadius: number;
   focusBorderColor: string;
-  borderAnimatedStyle?: ReturnType<typeof useAnimatedStyle>;
+  borderAnimatedStyle?: AnimatedStyle<ViewStyle>;
 }
 
 const PosterCardInner: React.FC<PosterArtworkProps> = ({

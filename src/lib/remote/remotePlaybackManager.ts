@@ -426,9 +426,12 @@ class RemotePlaybackManager {
       });
     }
 
+    const supportedMediaCommands = (
+      status as MediaStatus & {supportedMediaCommands?: unknown}
+    ).supportedMediaCommands;
     const supportedCmds =
-      typeof status.supportedMediaCommands === 'number'
-        ? status.supportedMediaCommands
+      typeof supportedMediaCommands === 'number'
+        ? supportedMediaCommands
         : undefined;
     if (
       supportedCmds !== undefined &&

@@ -64,6 +64,7 @@ import {
 import {AmbientHeroScrim} from '../theme/AmbientBackdrop';
 import {useAmbientBackdrop} from '../theme/ThemeBackdropContext';
 import useThemeStore from '../lib/zustand/themeStore';
+import {NETFLIX_STYLE} from '../theme/netflixStyle';
 
 // Color of the theme backdrop (M3ThemeProvider draws it full-screen with stops at
 // 0, 0.45 and 1) at a given fraction of the screen height.
@@ -640,16 +641,20 @@ const Hero = memo(
       : [
           'rgba(0,0,0,0.2)',
           'rgba(0,0,0,0.08)',
-          'rgba(0,0,0,0.72)',
+          'rgba(0,0,0,0.55)',
+          'rgba(0,0,0,0.88)',
           fadeColor,
         ];
     const gradientLocations = isLight
       ? [0, 0.24, 0.56, 0.82, 1]
-      : [0, 0.28, 0.7, 1];
-    const watchNowColor =
-      isLight && searchButtonColor === IMAGE_COLOR_FALLBACK
-        ? colors.primary
-        : searchButtonColor;
+      : [0, 0.3, 0.62, 0.88, 1];
+    const watchNowColor = ambientBackdrop
+      ? searchButtonColor
+      : !isLight
+        ? NETFLIX_STYLE.accent
+        : searchButtonColor === IMAGE_COLOR_FALLBACK
+          ? colors.primary
+          : searchButtonColor;
 
     return (
       <GestureDetector gesture={swipeGesture}>
@@ -820,7 +825,9 @@ const Hero = memo(
                     numberOfLines={posterLike ? 1 : 2}
                     role={posterLike ? 'titleLargeEmphasized' : 'headlineLarge'}
                     style={{
-                      color: isLight ? colors.onBackground : '#FFFFFF',
+                      color: isLight ? colors.onBackground : NETFLIX_STYLE.text,
+                      fontWeight: '800',
+                      letterSpacing: 0.2,
                       maxWidth: 300,
                       textAlign: 'center',
                     }}>
@@ -944,19 +951,28 @@ const Hero = memo(
                     <View
                       style={{
                         height: 48,
-                        borderRadius: 24,
-                        paddingHorizontal: 22,
+                        borderRadius:
+                          ambientBackdrop || isLight
+                            ? 24
+                            : NETFLIX_STYLE.buttonRadius,
+                        paddingHorizontal: ambientBackdrop || isLight ? 22 : 26,
                         backgroundColor: ambientBackdrop
                           ? ambientHexToRgba(
                               ambientBackdrop.ctaFill,
                               pressed ? 0.96 : 0.9,
                             )
-                          : pressed
-                            ? '#3A3A3A'
-                            : '#282828',
+                          : isLight
+                            ? pressed
+                              ? '#3A3A3A'
+                              : '#282828'
+                            : pressed
+                              ? NETFLIX_STYLE.accentPressed
+                              : NETFLIX_STYLE.accent,
                         borderColor: ambientBackdrop
                           ? ambientBackdrop.ctaBorder
-                          : '#404040',
+                          : isLight
+                            ? '#404040'
+                            : 'transparent',
                         borderWidth: 1,
                         flexDirection: 'row',
                         alignItems: 'center',
@@ -1079,7 +1095,7 @@ const Hero = memo(
                         index === activeIndex
                           ? isLight
                             ? colors.onBackground
-                            : '#FFFFFF'
+                            : NETFLIX_STYLE.accent
                           : isLight
                             ? 'rgba(0,0,0,0.28)'
                             : 'rgba(255,255,255,0.4)',

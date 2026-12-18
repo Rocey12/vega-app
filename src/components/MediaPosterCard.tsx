@@ -19,6 +19,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import {PosterCornerTag} from './PosterCornerTag';
 import {useM3Colors} from '../theme/M3PaletteContext';
+import {isNetflixDark, NETFLIX_STYLE} from '../theme/netflixStyle';
 import AppText from './ui/Text';
 import {isTV} from '../lib/tv/constants';
 import {useTVFocusBorderColor} from '../lib/tv/useTVFocusBorderColor';
@@ -159,17 +160,24 @@ const PosterCardInner: React.FC<PosterArtworkProps> = ({
   borderAnimatedStyle,
 }) => {
   const colors = useM3Colors();
+  const netflixDark = isNetflixDark(colors.background);
   return (
     <>
       <View
         style={{
-          backgroundColor: colors.surfaceContainerHigh,
+          backgroundColor: netflixDark
+            ? NETFLIX_STYLE.surface
+            : colors.surfaceContainerHigh,
           borderRadius: activeBorderRadius,
           overflow: 'hidden',
           width: selected ? width - 8 : width,
           position: 'relative',
           borderWidth: selected ? 2 : 0,
-          borderColor: selected ? colors.primary : 'transparent',
+          borderColor: selected
+            ? netflixDark
+              ? NETFLIX_STYLE.accent
+              : colors.primary
+            : 'transparent',
         }}>
         {badge != null ? (
           <View
@@ -209,7 +217,11 @@ const PosterCardInner: React.FC<PosterArtworkProps> = ({
               position: 'absolute',
               top: 6,
               right: 6,
-              backgroundColor: selected ? colors.primary : 'rgba(0,0,0,0.55)',
+              backgroundColor: selected
+                ? netflixDark
+                  ? NETFLIX_STYLE.accent
+                  : colors.primary
+                : 'rgba(0,0,0,0.55)',
               borderRadius: 12,
               width: 22,
               height: 22,
@@ -217,7 +229,11 @@ const PosterCardInner: React.FC<PosterArtworkProps> = ({
               justifyContent: 'center',
               zIndex: 5,
               borderWidth: 1,
-              borderColor: selected ? colors.primary : 'rgba(255,255,255,0.6)',
+              borderColor: selected
+                ? netflixDark
+                  ? NETFLIX_STYLE.accent
+                  : colors.primary
+                : 'rgba(255,255,255,0.6)',
             }}>
             {selected ? (
               <MaterialCommunityIcons
@@ -247,7 +263,9 @@ const PosterCardInner: React.FC<PosterArtworkProps> = ({
             style={{
               alignItems: 'center',
               aspectRatio: activeAspectRatio,
-              backgroundColor: colors.surfaceContainerHighest,
+              backgroundColor: netflixDark
+                ? NETFLIX_STYLE.surfaceRaised
+                : colors.surfaceContainerHighest,
               justifyContent: 'center',
               width: selected ? width - 8 : width,
             }}>
@@ -285,7 +303,12 @@ const PosterCardInner: React.FC<PosterArtworkProps> = ({
         ellipsizeMode="tail"
         numberOfLines={1}
         style={{
-          color: selected ? colors.onPrimaryContainer : colors.onSurface,
+          color: selected
+            ? colors.onPrimaryContainer
+            : netflixDark
+              ? NETFLIX_STYLE.textSecondary
+              : colors.onSurface,
+          fontWeight: '600',
           marginTop: selected ? 4 : 7,
           marginHorizontal: selected ? 4 : 0,
         }}>
@@ -299,7 +322,9 @@ const PosterCardInner: React.FC<PosterArtworkProps> = ({
           style={{
             color: selected
               ? colors.onPrimaryContainer
-              : colors.onSurfaceVariant,
+              : netflixDark
+                ? NETFLIX_STYLE.textMuted
+                : colors.onSurfaceVariant,
             marginTop: 1,
             marginHorizontal: selected ? 4 : 0,
           }}>
@@ -334,8 +359,13 @@ const MobileMediaPosterCard = React.forwardRef<View, MediaPosterCardProps>(
     const colors = useM3Colors();
     const navigation = React.useContext(NavigationContext);
     const activeAspectRatio = parseAspectRatio(aspectRatio, 2 / 3);
-    const activeBorderRadius =
+    const requestedRadius =
       typeof borderRadius === 'number' && borderRadius >= 0 ? borderRadius : 18;
+    // Netflix-style rows use a tight, consistent poster corner in dark mode;
+    // light themes keep the radius they had.
+    const activeBorderRadius = isNetflixDark(colors.background)
+      ? Math.min(requestedRadius, NETFLIX_STYLE.posterRadius)
+      : requestedRadius;
     const activeTag = cornerTag || tag;
 
     const handlePress = React.useCallback(() => {
@@ -441,8 +471,13 @@ const TVMediaPosterCard = React.forwardRef<View, MediaPosterCardProps>(
     const scale = useSharedValue(1);
     const borderOpacity = useSharedValue(0);
     const activeAspectRatio = parseAspectRatio(aspectRatio, 2 / 3);
-    const activeBorderRadius =
+    const requestedRadius =
       typeof borderRadius === 'number' && borderRadius >= 0 ? borderRadius : 18;
+    // Netflix-style rows use a tight, consistent poster corner in dark mode;
+    // light themes keep the radius they had.
+    const activeBorderRadius = isNetflixDark(colors.background)
+      ? Math.min(requestedRadius, NETFLIX_STYLE.posterRadius)
+      : requestedRadius;
     const activeTag = cornerTag || tag;
     const focusBorderColor = useTVFocusBorderColor();
 

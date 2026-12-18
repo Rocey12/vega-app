@@ -49,7 +49,34 @@ def inspect(files, expected_commit, expected_bundle, expected_version, require_m
         errors.append('Missing VLC/Infuse application-query schemes')
     if 'audio' not in info.get('UIBackgroundModes', []):
         errors.append('Missing background audio mode')
+    # Binaries linked against the iOS 27 SDK are killed at launch without the
+    # UIScene lifecycle. The 5.6.1 IPA shipped without a scene manifest and
+    # crashed on opening (issue #743); never let that pass this gate again.
+    scene_manifest = info.get('UIApplicationSceneManifest') or {}
+    scene_configs = (
+        (scene_manifest.get('UISceneConfigurations') or {}).get(
+            'UIWindowSceneSessionRoleApplication'
+        )
+        or []
+    )
+    if not any(
+        str(config.get('UISceneDelegateClassName', '')).endswith('.SceneDelegate')
+        for config in scene_configs
+        if isinstance(config, dict)
+    ):
+        errors.append(
+            'Missing UIApplicationSceneManifest SceneDelegate '
+            '(required for launch with the iOS 27 SDK)'
+        )
+    launch_storyboard = info.get('UILaunchStoryboardName')
+    if launch_storyboard and not any(
+        launch_storyboard + '.storyboardc' in path.split('/')
+        for path in files
+    ):
+        errors.append('UILaunchStoryboardName points at a missing storyboard')
     minimum = version(info.get('MinimumOSVersion', '0'))
+    if minimum < (26, 0, 0):
+        errors.append('MinimumOSVersion is below the iOS 26 deployment target')
     for path, data in files.items():
         if path.startswith('Frameworks/') and path.endswith('/Info.plist'):
             dependency = plistlib.loads(data)

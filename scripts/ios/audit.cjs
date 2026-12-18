@@ -54,11 +54,54 @@ pluginContext.module.exports({});
 const pod = mods.withPodfile({modResults:{contents:"target 'Vega' do\n use_expo_modules!\nend"}});
 mods.withPodfile(pod);
 if (pod.modResults.contents.split("pod 'VegaIOS'").length !== 2) errors.push('Duplicate native pod insertion');
-const delegate = mods.withAppDelegate({modResults:{language:'swift',contents:'import Expo\npublic class AppDelegate: ExpoAppDelegate {\n}'}});
+// Realistic Expo SDK 57 AppDelegate shape: the window and the multiline
+// startReactNative call must move to SceneDelegate, or binaries linked
+// against the iOS 27 SDK are killed at launch (issue #743, IPA 5.6.1).
+const expoAppDelegate = [
+  'internal import Expo',
+  'import React',
+  'import ReactAppDependencyProvider',
+  '@main',
+  'class AppDelegate: ExpoAppDelegate {',
+  '  var window: UIWindow?',
+  '  var reactNativeDelegate: ExpoReactNativeFactoryDelegate?',
+  '  var reactNativeFactory: RCTReactNativeFactory?',
+  '  public override func application(',
+  '    _ application: UIApplication,',
+  '    didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil',
+  '  ) -> Bool {',
+  '    let delegate = ReactNativeDelegate()',
+  '    let factory = ExpoReactNativeFactory(delegate: delegate)',
+  '    delegate.dependencyProvider = RCTAppDependencyProvider()',
+  '    reactNativeDelegate = delegate',
+  '    reactNativeFactory = factory',
+  '    #if os(iOS) || os(tvOS)',
+  '    window = UIWindow(frame: UIScreen.main.bounds)',
+  '    factory.startReactNative(',
+  '      withModuleName: "main",',
+  '      in: window,',
+  '      launchOptions: launchOptions)',
+  '    #endif',
+  '    return super.application(application, didFinishLaunchingWithOptions: launchOptions)',
+  '  }',
+  '}',
+  'class ReactNativeDelegate: ExpoReactNativeFactoryDelegate {}',
+  '',
+].join('\n');
+const delegate = mods.withAppDelegate({modResults:{language:'swift',contents:expoAppDelegate}});
 mods.withAppDelegate(delegate);
-if (delegate.modResults.contents.split('// Vega iOS orientation').length !== 2) errors.push('Duplicate app delegate methods');
+const delegateSource = delegate.modResults.contents;
+if (delegateSource.split('// Vega iOS orientation').length !== 2) errors.push('Duplicate app delegate methods');
+if (delegateSource.split('class SceneDelegate: UIResponder, UIWindowSceneDelegate').length !== 2) errors.push('SceneDelegate missing or duplicated');
+if (delegateSource.includes('UIWindow(frame: UIScreen.main.bounds)')) errors.push('AppDelegate still creates its own window');
+if (delegateSource.split('factory.startReactNative(').length !== 2) errors.push('React Native must start exactly once, from SceneDelegate');
+if (!delegateSource.includes('self.launchOptionsStorage = launchOptions')) errors.push('Launch options are not handed to SceneDelegate');
+if (!delegateSource.includes('configurationForConnecting connectingSceneSession')) errors.push('Scene configuration method missing');
 const plist=mods.withInfoPlist({modResults:{}}).modResults;
 if (!plist.UIFileSharingEnabled || !plist.UIBackgroundModes.includes('audio') || !plist.LSApplicationQueriesSchemes.includes('infuse')) errors.push('Required iOS configuration missing');
+const sceneConfigs = plist.UIApplicationSceneManifest?.UISceneConfigurations?.UIWindowSceneSessionRoleApplication || [];
+if (!sceneConfigs.some(config => String(config.UISceneDelegateClassName).endsWith('.SceneDelegate'))) errors.push('UIApplicationSceneManifest SceneDelegate missing');
+if (!plist.NSLocalNetworkUsageDescription || !plist.NSBonjourServices?.includes('_googlecast._tcp')) errors.push('Local-network/Cast usage configuration missing');
 if (errors.length) {console.error(errors.join('\n')); process.exit(1);}
 console.log(`PASS: ${syntaxCount} TypeScript files parse; ${visited.size} reachable source files audited; no runtime Jetpack Compose imports; bridge/config fixtures pass.`);
 console.log('Not verified here: TSX/type checking, native compilation, real network providers, device interactions.');

@@ -6,6 +6,7 @@ import {useFeedCatalogPreview} from '../../lib/feed/useFeedCatalog';
 import {isTV} from '../../lib/tv';
 import {useTVFocusBorderColor} from '../../lib/tv/useTVFocusBorderColor';
 import {useM3Colors} from '../../theme/M3PaletteContext';
+import {isNetflixDark, NETFLIX_STYLE} from '../../theme/netflixStyle';
 import MediaPosterCard from '../MediaPosterCard';
 import SkeletonLoader from '../Skeleton';
 import {TVFocusable, TVFocusGuide} from '../tv';
@@ -35,7 +36,7 @@ const CARD_WIDTH = isTV ? 156 : 124;
 const CARD_HEIGHT = Math.round(CARD_WIDTH * 1.5);
 const SKELETON_COUNT = 4;
 
-const RowSeparator = () => <View style={{width: 12}} />;
+const RowSeparator = () => <View style={{width: 8}} />;
 
 const FeedCatalogRow = memo(
   ({
@@ -51,6 +52,7 @@ const FeedCatalogRow = memo(
     onOpenExtensions,
   }: FeedCatalogRowProps) => {
     const colors = useM3Colors();
+    const netflixDark = isNetflixDark(colors.background);
     const focusBorderColor = useTVFocusBorderColor();
     const horizontalInset = isTV ? 48 : 20;
     const {items, isLoading, error, hasCachedData, refetch} =
@@ -107,7 +109,13 @@ const FeedCatalogRow = memo(
             <AppText
               role="titleMediumEmphasized"
               numberOfLines={1}
-              style={{color: colors.onBackground, flex: 1}}>
+              style={{
+                color: netflixDark ? NETFLIX_STYLE.text : colors.onBackground,
+                flex: 1,
+                fontSize: netflixDark ? 18 : undefined,
+                fontWeight: '800',
+                letterSpacing: netflixDark ? 0.2 : undefined,
+              }}>
               {catalog.name}
             </AppText>
             {error && hasCachedData ? (
@@ -126,7 +134,9 @@ const FeedCatalogRow = memo(
             <MaterialCommunityIcons
               name="chevron-right"
               size={22}
-              color={colors.onSurfaceVariant}
+              color={
+                netflixDark ? NETFLIX_STYLE.accent : colors.onSurfaceVariant
+              }
             />
           </TVFocusable>
         </View>

@@ -13,6 +13,7 @@ import {settingsStorage} from '../../lib/storage';
 import useNavigationPreferencesStore from '../../lib/zustand/navigationPreferencesStore';
 import {useTabVisibilityStore} from '../../lib/zustand/tabVisibilityStore';
 import {useM3Colors} from '../../theme/M3PaletteContext';
+import {isNetflixDark, NETFLIX_STYLE} from '../../theme/netflixStyle';
 import AppText from '../ui/Text';
 import {AnimatedTabIcon, type AnimatedTabIconName} from './AnimatedTabIcon';
 import {isTabRouteOnSubpage, TAB_ROOT_SCREENS} from './FloatingTabBarInsetContext';
@@ -186,7 +187,11 @@ const StreamingTabButton = ({
         pointerEvents="none"
         style={{
           alignItems: 'center',
-          backgroundColor: isFocused ? colors.secondaryContainer : 'transparent',
+          backgroundColor: isFocused
+            ? isNetflixDark(colors.background)
+              ? NETFLIX_STYLE.accentSoft
+              : colors.secondaryContainer
+            : 'transparent',
           borderRadius: 16,
           height: 34,
           justifyContent: 'center',
@@ -197,7 +202,13 @@ const StreamingTabButton = ({
           name={icon}
           active={isFocused}
           color={
-            isFocused ? colors.onSecondaryContainer : colors.onSurfaceVariant
+            isFocused
+              ? isNetflixDark(colors.background)
+                ? NETFLIX_STYLE.text
+                : colors.onSecondaryContainer
+              : isNetflixDark(colors.background)
+                ? NETFLIX_STYLE.textMuted
+                : colors.onSurfaceVariant
           }
           size={24}
         />
@@ -207,10 +218,16 @@ const StreamingTabButton = ({
           role={isFocused ? 'labelMediumEmphasized' : 'labelMedium'}
           numberOfLines={1}
           style={{
-            color: isFocused ? colors.onSurface : colors.onSurfaceVariant,
+            color: isFocused
+              ? isNetflixDark(colors.background)
+                ? NETFLIX_STYLE.text
+                : colors.onSurface
+              : isNetflixDark(colors.background)
+                ? NETFLIX_STYLE.textMuted
+                : colors.onSurfaceVariant,
             marginTop: 4,
             textAlign: 'center',
-            fontWeight: isFocused ? '600' : '400',
+            fontWeight: isFocused ? '700' : '400',
           }}>
           {label}
         </AppText>
@@ -372,7 +389,9 @@ const StreamingTabBar = ({
   return (
     <View
       style={{
-        backgroundColor: colors.surfaceContainerHigh,
+        backgroundColor: isNetflixDark(colors.background)
+          ? NETFLIX_STYLE.tabBarBackground
+          : colors.surfaceContainerHigh,
         borderRightColor: isNavigationRail ? colors.outlineVariant : undefined,
         borderRightWidth: isNavigationRail ? StyleSheet.hairlineWidth : 0,
         height: isNavigationRail ? '100%' : undefined,

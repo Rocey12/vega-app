@@ -47,6 +47,7 @@ import {
   resolveThemeBackground,
 } from '../../theme/backgrounds';
 import {useM3Colors} from '../../theme/M3PaletteContext';
+import {NETFLIX_STYLE} from '../../theme/netflixStyle';
 import {isLightHex, mixHex} from '../../theme/seeds';
 import {useAmbientBackdrop} from '../../theme/ThemeBackdropContext';
 import Button from '../ui/Button';
@@ -346,10 +347,23 @@ const FeedHero = memo(
           hexToRgba(fadeColor, 0.78),
           fadeColor,
         ]
-      : ['rgba(0,0,0,0.2)', 'rgba(0,0,0,0.08)', 'rgba(0,0,0,0.72)', fadeColor];
-    const gradientLocations = isLight ? [0, 0.24, 0.56, 0.82, 1] : [0, 0.28, 0.7, 1];
-    const watchNowColor =
-      isLight && buttonColor === IMAGE_COLOR_FALLBACK ? colors.primary : buttonColor;
+      : [
+          'rgba(0,0,0,0.2)',
+          'rgba(0,0,0,0.08)',
+          'rgba(0,0,0,0.55)',
+          'rgba(0,0,0,0.88)',
+          fadeColor,
+        ];
+    const gradientLocations = isLight
+      ? [0, 0.24, 0.56, 0.82, 1]
+      : [0, 0.3, 0.62, 0.88, 1];
+    const watchNowColor = ambientBackdrop
+      ? buttonColor
+      : !isLight
+        ? NETFLIX_STYLE.accent
+        : buttonColor === IMAGE_COLOR_FALLBACK
+          ? colors.primary
+          : buttonColor;
 
     const displayTitle = heroData?.title || heroItem?.title;
 
@@ -498,7 +512,9 @@ const FeedHero = memo(
                     numberOfLines={posterLike ? 1 : 2}
                     role={posterLike ? 'titleLargeEmphasized' : 'headlineLarge'}
                     style={{
-                      color: isLight ? colors.onBackground : '#FFFFFF',
+                      color: isLight ? colors.onBackground : NETFLIX_STYLE.text,
+                      fontWeight: '800',
+                      letterSpacing: 0.2,
                       maxWidth: 300,
                       textAlign: 'center',
                     }}>
@@ -618,19 +634,28 @@ const FeedHero = memo(
                     <View
                       style={{
                         height: 48,
-                        borderRadius: 24,
-                        paddingHorizontal: 22,
+                        borderRadius:
+                          ambientBackdrop || isLight
+                            ? 24
+                            : NETFLIX_STYLE.buttonRadius,
+                        paddingHorizontal: ambientBackdrop || isLight ? 22 : 26,
                         backgroundColor: ambientBackdrop
                           ? ambientHexToRgba(
                               ambientBackdrop.ctaFill,
                               pressed ? 0.96 : 0.9,
                             )
-                          : pressed
-                            ? '#3A3A3A'
-                            : '#282828',
+                          : isLight
+                            ? pressed
+                              ? '#3A3A3A'
+                              : '#282828'
+                            : pressed
+                              ? NETFLIX_STYLE.accentPressed
+                              : NETFLIX_STYLE.accent,
                         borderColor: ambientBackdrop
                           ? ambientBackdrop.ctaBorder
-                          : '#404040',
+                          : isLight
+                            ? '#404040'
+                            : 'transparent',
                         borderWidth: 1,
                         flexDirection: 'row',
                         alignItems: 'center',
@@ -693,7 +718,7 @@ const FeedHero = memo(
                         index === activeIndex
                           ? isLight
                             ? colors.onBackground
-                            : '#FFFFFF'
+                            : NETFLIX_STYLE.accent
                           : isLight
                             ? 'rgba(0,0,0,0.28)'
                             : 'rgba(255,255,255,0.4)',

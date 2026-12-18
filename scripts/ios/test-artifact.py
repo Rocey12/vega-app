@@ -22,7 +22,14 @@ class ArtifactTest(unittest.TestCase):
             'Info.plist': plistlib.dumps({
                 'CFBundleExecutable': 'Vega', 'CFBundleIdentifier': 'org.vega.ios',
                 'CFBundleShortVersionString': '5.5.2', 'CFBundleVersion': '1',
-                'MinimumOSVersion': '16.4', 'UIBackgroundModes': ['audio'],
+                'MinimumOSVersion': '26.0', 'UIBackgroundModes': ['audio'],
+                'UIApplicationSceneManifest': {
+                    'UIApplicationSupportsMultipleScenes': False,
+                    'UISceneConfigurations': {
+                        'UIWindowSceneSessionRoleApplication': [{
+                            'UISceneConfigurationName': 'Default Configuration',
+                            'UISceneDelegateClassName':
+                                '$(PRODUCT_MODULE_NAME).SceneDelegate'}]}},
                 'LSApplicationQueriesSchemes': ['vlc-x-callback', 'infuse']}),
             'Vega': artifact.MACHO[0] + b' RCTVideo VegaIOS ProviderHttpModule VegaHLS ',
             'main.jsbundle': b'fixture-bytecode',
@@ -44,8 +51,46 @@ class ArtifactTest(unittest.TestCase):
 
     def test_framework_minimum_rejected(self):
         files = self.fixture()
-        files['Frameworks/Test.framework/Info.plist'] = plistlib.dumps({'MinimumOSVersion': '17.0'})
+        files['Frameworks/Test.framework/Info.plist'] = plistlib.dumps({'MinimumOSVersion': '27.0'})
         self.assertTrue(any('minimum iOS' in e for e in self.inspect(files)[1]))
+
+    def test_missing_scene_manifest_rejected(self):
+        # Regression for issue #743: the 5.6.1 IPA had no scene manifest and
+        # was killed at launch on iOS 27; this gate must reject that shape.
+        files = self.fixture()
+        info = plistlib.loads(files['Info.plist'])
+        del info['UIApplicationSceneManifest']
+        files['Info.plist'] = plistlib.dumps(info)
+        self.assertTrue(any('SceneDelegate' in e
+                            for e in self.inspect(files)[1]))
+
+    def test_wrong_scene_delegate_rejected(self):
+        files = self.fixture()
+        info = plistlib.loads(files['Info.plist'])
+        config = info['UIApplicationSceneManifest']['UISceneConfigurations'][
+            'UIWindowSceneSessionRoleApplication'][0]
+        config['UISceneDelegateClassName'] = '$(PRODUCT_MODULE_NAME).Other'
+        files['Info.plist'] = plistlib.dumps(info)
+        self.assertTrue(any('SceneDelegate' in e
+                            for e in self.inspect(files)[1]))
+
+    def test_minimum_os_below_deployment_target_rejected(self):
+        files = self.fixture()
+        info = plistlib.loads(files['Info.plist'])
+        info['MinimumOSVersion'] = '18.0'
+        files['Info.plist'] = plistlib.dumps(info)
+        self.assertTrue(any('MinimumOSVersion' in e
+                            for e in self.inspect(files)[1]))
+
+    def test_missing_launch_storyboard_rejected(self):
+        files = self.fixture()
+        info = plistlib.loads(files['Info.plist'])
+        info['UILaunchStoryboardName'] = 'BootSplash'
+        files['Info.plist'] = plistlib.dumps(info)
+        self.assertTrue(any('storyboard' in e
+                            for e in self.inspect(files)[1]))
+        files['Base.lproj/BootSplash.storyboardc/Info.plist'] = b'fixture'
+        self.assertFalse(self.inspect(files)[1])
 
     def test_manifest_hash_and_commit_checked(self):
         files = self.fixture()

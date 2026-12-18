@@ -30,6 +30,7 @@ import {
 import {GlassTabBarItem, type GlassTabItem} from './GlassTabBarItem';
 import {useGlassTabBarGesture} from './useGlassTabBarGesture';
 import {useM3Colors} from '../../theme/M3PaletteContext';
+import {NETFLIX_STYLE} from '../../theme/netflixStyle';
 import {isLightHex} from '../../theme/seeds';
 import {useAmbientBackdrop} from '../../theme/ThemeBackdropContext';
 import useThemeStore from '../../lib/zustand/themeStore';
@@ -282,7 +283,7 @@ export const GlassTabBar = React.memo(function GlassTabBar({
                       ? ambientBackdrop.glassSurface
                       : isLight
                         ? 'rgba(248, 248, 250, 0.92)'
-                        : 'rgba(22, 22, 26, 0.88)',
+                        : NETFLIX_STYLE.tabBarBackground,
               },
             ]}>
             <GlassTabBarBackdrop
@@ -297,6 +298,11 @@ export const GlassTabBar = React.memo(function GlassTabBar({
               style={[
                 styles.glassSelection,
                 isLight && styles.lightGlassSelection,
+                !isLight &&
+                  !ambientBackdrop && {
+                    backgroundColor: NETFLIX_STYLE.accentSoft,
+                    borderColor: 'rgba(229, 9, 20, 0.35)',
+                  },
                 ambientBackdrop && {
                   backgroundColor: ambientBackdrop.glassSelection,
                   borderColor: ambientBackdrop.glassSelectionBorder,

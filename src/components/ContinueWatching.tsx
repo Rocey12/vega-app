@@ -18,6 +18,7 @@ import useContinueWatchingStore, {
   type ContinueWatchingItem,
 } from '../lib/zustand/continueWatchingStore';
 import {useM3Colors} from '../theme/M3PaletteContext';
+import {isNetflixDark, NETFLIX_STYLE} from '../theme/netflixStyle';
 import MediaPosterCard from './MediaPosterCard';
 import AppText from './ui/Text';
 import {isTV} from '../lib/tv/constants';
@@ -54,7 +55,9 @@ const ContinueWatchingCard = ({
     (item.episode?.title && item.episode.title !== item.title
       ? item.episode.title
       : undefined);
-  const progressColor = useImageAccent(poster, colors.primary);
+  const imageAccent = useImageAccent(poster, colors.primary);
+  const netflixDark = isNetflixDark(colors.background);
+  const progressColor = netflixDark ? NETFLIX_STYLE.accent : imageAccent;
   const progress =
     item.duration > 0
       ? Math.min(100, Math.max(0, (item.position / item.duration) * 100))
@@ -74,9 +77,11 @@ const ContinueWatchingCard = ({
       />
       <View
         style={{
-          backgroundColor: colors.surfaceContainerHighest,
+          backgroundColor: netflixDark
+            ? NETFLIX_STYLE.track
+            : colors.surfaceContainerHighest,
           borderRadius: 2,
-          height: 3,
+          height: netflixDark ? 4 : 3,
           marginTop: selected ? 4 : 7,
           overflow: 'hidden',
           width: '100%',
@@ -84,7 +89,7 @@ const ContinueWatchingCard = ({
         <View
           style={{
             backgroundColor: progressColor,
-            height: 3,
+            height: netflixDark ? 4 : 3,
             width: `${progress}%`,
           }}
         />
@@ -311,7 +316,13 @@ const ContinueWatching = ({localOnly = false}: {localOnly?: boolean}) => {
             <AppText
               role="titleLargeEmphasized"
               numberOfLines={1}
-              style={{color: colors.onBackground, flex: 1}}>
+              style={{
+                color: isNetflixDark(colors.background)
+                  ? NETFLIX_STYLE.text
+                  : colors.onBackground,
+                flex: 1,
+                fontWeight: '800',
+              }}>
               Continue watching
             </AppText>
           </View>
@@ -319,7 +330,13 @@ const ContinueWatching = ({localOnly = false}: {localOnly?: boolean}) => {
           <AppText
             role="titleLargeEmphasized"
             numberOfLines={1}
-            style={{color: colors.onBackground, flex: 1}}>
+            style={{
+              color: isNetflixDark(colors.background)
+                ? NETFLIX_STYLE.text
+                : colors.onBackground,
+              flex: 1,
+              fontWeight: '800',
+            }}>
             Continue watching
           </AppText>
         )}

@@ -26,6 +26,7 @@ import {
 import SkeletonLoader from './Skeleton';
 import MediaPosterCard, {parseAspectRatio} from './MediaPosterCard';
 import {useM3Colors} from '../theme/M3PaletteContext';
+import {isNetflixDark, NETFLIX_STYLE} from '../theme/netflixStyle';
 import {isTV} from '../lib/tv/constants';
 import {TVFocusable, TVFocusGuide} from './tv';
 import {useTVFocusBorderColor} from '../lib/tv/useTVFocusBorderColor';
@@ -42,7 +43,7 @@ const saveRowOffset = (key: string, offset: number) => {
   if (rowOffsets.size > 120) rowOffsets.delete(rowOffsets.keys().next().value!);
 };
 
-const SliderSeparator = () => <View style={{width: 14}} />;
+const SliderSeparator = () => <View style={{width: 8}} />;
 
 // One memoized cell per post, so the press handler stays stable and
 // MediaPosterCard skips re-rendering when the list re-renders.
@@ -145,6 +146,7 @@ const Slider = ({
     enableHoldPreview ? (state?.holdPreviewEnabled ?? true) : false,
   );
   const colors = useM3Colors();
+  const netflixDark = isNetflixDark(colors.background);
   const focusBorderColor = useTVFocusBorderColor();
   const navigation =
     useNavigation<NativeStackNavigationProp<HomeStackParamList>>();
@@ -271,7 +273,7 @@ const Slider = ({
   return (
     <TVFocusGuide
       autoFocus={false}
-      style={{gap: 14, marginTop: 28, overflow: 'visible'}}>
+      style={{gap: 10, marginTop: 24, overflow: 'visible'}}>
       <View
         style={{
           alignItems: 'center',
@@ -282,8 +284,11 @@ const Slider = ({
         <AppText
           role="titleLargeEmphasized"
           style={{
-            color: colors.onBackground,
+            color: netflixDark ? NETFLIX_STYLE.text : colors.onBackground,
             flex: 1,
+            fontSize: netflixDark ? 19 : undefined,
+            fontWeight: '800',
+            letterSpacing: netflixDark ? 0.2 : undefined,
             marginRight: 12,
             minWidth: 0,
           }}
@@ -300,7 +305,9 @@ const Slider = ({
             focusBorderColor={focusBorderColor}
             style={{
               alignItems: 'center',
-              backgroundColor: colors.surfaceContainerHigh,
+              backgroundColor: netflixDark
+                ? 'transparent'
+                : colors.surfaceContainerHigh,
               borderRadius: 18,
               flexShrink: 0,
               justifyContent: 'center',
@@ -321,12 +328,15 @@ const Slider = ({
               <AppText
                 role="labelLargeEmphasized"
                 numberOfLines={1}
-                style={{color: colors.primary, marginRight: 2}}>
+                style={{
+                  color: netflixDark ? NETFLIX_STYLE.accent : colors.primary,
+                  marginRight: 2,
+                }}>
                 See all
               </AppText>
               <MaterialCommunityIcons
                 name="chevron-right"
-                color={colors.primary}
+                color={netflixDark ? NETFLIX_STYLE.accent : colors.primary}
                 size={18}
               />
             </View>
@@ -336,7 +346,7 @@ const Slider = ({
       {deferPosts ? (
         // One static placeholder instead of mounting animated skeletons and
         // native text/image cells for every incoming row in the same commit.
-        <View accessibilityLabel={title + ' loading'} style={{height: 243, marginHorizontal: 20, borderRadius: 18, backgroundColor: colors.surfaceContainerHigh}} />
+        <View accessibilityLabel={title + ' loading'} style={{height: 243, marginHorizontal: 20, borderRadius: netflixDark ? NETFLIX_STYLE.posterRadius : 18, backgroundColor: netflixDark ? NETFLIX_STYLE.surface : colors.surfaceContainerHigh}} />
       ) : isLoading ? (
         <View className="flex flex-row gap-2 overflow-hidden">
           {Array.from({length: skeletonCount}).map((_, index) => (

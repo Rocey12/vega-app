@@ -218,11 +218,11 @@ export default function Info({route, navigation}: Props): React.JSX.Element {
     : meta?.background || info?.image;
   const posterImage =
     realPosterImage ||
-    'https://placehold.jp/24/363636/ffffff/500x750.png?text=Nova+Play';
+    'https://placehold.jp/24/363636/ffffff/500x750.png?text=CineBox';
   const backgroundImage =
     meta?.background ||
     info?.image ||
-    'https://placehold.jp/24/363636/ffffff/900x1200.png?text=Nova+Play';
+    'https://placehold.jp/24/363636/ffffff/900x1200.png?text=CineBox';
   // Posters and small images are blurred behind the page, with the sharp
   // poster shown in the header instead of stretched across it.
   const {ready: backdropReady, posterLike: backdropPosterLike, aspectRatio: backdropAspectRatio} =

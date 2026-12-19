@@ -11,10 +11,10 @@ type IOSFiles = {
   writeText(path: string, text: string): Promise<void>;
 };
 export const iosFiles = (): IOSFiles => {
-  if (!NativeModules.VegaIOS) throw new Error('The iOS native modules are missing. Install a native Nova Play build.');
+  if (!NativeModules.VegaIOS) throw new Error('The iOS native modules are missing. Install a native CineBox build.');
   return NativeModules.VegaIOS as IOSFiles;
 };
-export const iosDownloadFolder = () => ({type: 'path' as const, path: `${RNFS.DocumentDirectoryPath}/Downloads`, label: 'On My iPhone / Nova Play / Downloads'});
+export const iosDownloadFolder = () => ({type: 'path' as const, path: `${RNFS.DocumentDirectoryPath}/Downloads`, label: 'On My iPhone / CineBox / Downloads'});
 
 const normalizeIosPath = (value: string): string =>
   value.replace(/^\/private(?=\/var\/)/, '').replace(/\/+$/, '');

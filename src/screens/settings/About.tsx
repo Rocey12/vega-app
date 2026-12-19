@@ -109,7 +109,7 @@ const downloadUpdate = async (
       title: 'Update downloaded',
       message: error ?? (allowed
         ? 'The update is ready to install.'
-        : 'Allow Nova Play to install unknown apps in Android settings, then return here to install the update.'),
+        : 'Allow CineBox to install unknown apps in Android settings, then return here to install the update.'),
       actions: [
         ...secondaryActions,
         {
@@ -315,7 +315,7 @@ export const checkForUpdate = async (
   showToast: boolean = true,
 ): Promise<boolean> => {
   if (Platform.OS === 'ios') {
-    if (showToast) showAppDialog({title: 'iOS updates', message: 'Install a newer signed Nova Play iOS build using the same signing service or TestFlight you used to install this version.', actions: [{label: 'OK'}]});
+    if (showToast) showAppDialog({title: 'iOS updates', message: 'Install a newer signed CineBox iOS build using the same signing service or TestFlight you used to install this version.', actions: [{label: 'OK'}]});
     setUpdateLoading(false); return false;
   }
   if (isPlayStoreBuild()) {
@@ -560,7 +560,7 @@ const About = ({navigation}: any) => {
             <AppText
               role="headlineLargeEmphasized"
               className="text-m3-on-background">
-              {isPlayStore ? 'About Nova Play' : 'About & updates'}
+              {isPlayStore ? 'About CineBox' : 'About & updates'}
             </AppText>
           </View>
           <AppText role="bodyLarge" className="mt-1 text-m3-on-surface-variant">
@@ -575,7 +575,7 @@ const About = ({navigation}: any) => {
 
           <SettingsRow
             title="Version"
-            description={`Nova Play ${Application.nativeApplicationVersion || ''}`}
+            description={`CineBox ${Application.nativeApplicationVersion || ''}`}
             icon="information-outline"
             divider={isPlayStore}
             trailing={<View />}
@@ -588,8 +588,8 @@ const About = ({navigation}: any) => {
               <SettingsSwitchRow
                 ref={autoDownloadRef}
                 nextFocusUp={backHandle}
-                title="Download updates in Nova Play"
-                description="Download releases in Nova Play when you select Update"
+                title="Download updates in CineBox"
+                description="Download releases in CineBox when you select Update"
                 value={autoDownload}
                 onValueChange={next => {
                   setAutoDownload(next);
@@ -598,7 +598,7 @@ const About = ({navigation}: any) => {
               />
               <SettingsSwitchRow
                 title="Check on startup"
-                description="Look for a new release when Nova Play opens"
+                description="Look for a new release when CineBox opens"
                 value={autoCheckUpdate}
                 onValueChange={next => {
                   setAutoCheckUpdate(next);
@@ -710,7 +710,7 @@ const About = ({navigation}: any) => {
             paddingVertical: 24,
             textAlign: 'center',
           }}>
-          Nova Play uses TMDB and the TMDB APIs but is not endorsed, certified, or
+          CineBox uses TMDB and the TMDB APIs but is not endorsed, certified, or
           otherwise approved by TMDB.
         </AppText>
       </SettingsSearchScrollView>

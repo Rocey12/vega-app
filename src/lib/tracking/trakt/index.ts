@@ -135,7 +135,7 @@ function ratingKey(type: string, id: number) {
 export const trakt: Tracker = {
   id: 'trakt',
   name: 'Trakt',
-  notice: 'Nova Play uses Trakt but is not endorsed or certified by Trakt.',
+  notice: 'CineBox uses Trakt but is not endorsed or certified by Trakt.',
   credentials, account, connect, disconnect, lookup, progress, setWatched,
   async search(query, kind, page) {
     const type = kind === 'movie' ? 'movie' : 'show';

@@ -62,8 +62,8 @@ const TorrentConsentContent = ({request}: {request: TorrentConsentRequest}) => {
           <AppText
             role="bodySmall"
             style={{color: colors.onSurfaceVariant, marginTop: 10}}>
-            This link opens in an external app outside Nova Play and will bypass
-            Nova Play&apos;s Cloudflare WARP proxy.
+            This link opens in an external app outside CineBox and will bypass
+            CineBox&apos;s Cloudflare WARP proxy.
           </AppText>
         ) : null}
         {showWarpActiveNote ? (

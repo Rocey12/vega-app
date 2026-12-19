@@ -258,7 +258,7 @@ const Preferences = ({navigation}: any) => {
             <SettingsSection title="Privacy">
               <SettingsSwitchRow
                 title="Usage and crash reports"
-                description="Help improve Nova Play with anonymous diagnostics"
+                description="Help improve CineBox with anonymous diagnostics"
                 value={telemetryOptIn}
                 divider={false}
                 onValueChange={async next => {

@@ -24,7 +24,7 @@ const listDirectory = (uri: string): Promise<DirectoryEntry[]> => {
     | {listDirectory?: (directory: string) => Promise<DirectoryEntry[]>}
     | undefined;
   if (!storage?.listDirectory) {
-    throw new Error('Update Nova Play to enable safe sync folder lookup');
+    throw new Error('Update CineBox to enable safe sync folder lookup');
   }
   return storage.listDirectory(uri);
 };
@@ -40,7 +40,7 @@ const createDocument = (uri: string, name: string, directory: boolean) => {
       }
     | undefined;
   if (!storage?.createDocument) {
-    throw new Error('Update Nova Play to enable safe sync document creation');
+    throw new Error('Update CineBox to enable safe sync document creation');
   }
   return storage.createDocument(uri, name, directory);
 };
@@ -60,7 +60,7 @@ const writeSafManifest = async (uri: string, content: string): Promise<void> => 
     | {writeManifest: (targetUri: string, text: string) => Promise<void>}
     | undefined;
   if (!writer) {
-    throw new Error('Update Nova Play to enable safe sync document writes');
+    throw new Error('Update CineBox to enable safe sync document writes');
   }
   await writer.writeManifest(uri, content);
 };

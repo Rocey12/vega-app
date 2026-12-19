@@ -205,7 +205,7 @@ const Settings = ({navigation}: Props) => {
                               setting:
                                 result.target ??
                                 (result.label === result.page ||
-                                result.page === 'Nova Play'
+                                result.page === 'CineBox'
                                   ? undefined
                                   : result.label),
                             });
@@ -444,9 +444,9 @@ const Settings = ({navigation}: Props) => {
                 />
               </SettingsSection>
 
-              <SettingsSection title="Nova Play">
+              <SettingsSection title="CineBox">
                 <SettingsRow
-                  title="About Nova Play"
+                  title="About CineBox"
                   description="Version and app details"
                   icon="information-outline"
                   onPress={() => navigation.navigate('About')}

@@ -20,7 +20,7 @@ export async function openExternalApp(
   title?: string,
 ) {
   if (!NativeModules.ExternalApps)
-    throw new Error('Rebuild Nova Play to use external app selection.');
+    throw new Error('Rebuild CineBox to use external app selection.');
   const allowRelay = kind === 'player';
   if (typeof NativeModules.ExternalApps.openWithOptions === 'function') {
     return NativeModules.ExternalApps.openWithOptions(

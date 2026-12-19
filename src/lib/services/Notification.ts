@@ -562,7 +562,7 @@ class NotificationService {
     }
     const packageName = this.getAndroidPackageName();
     if (!packageName) {
-      throw new Error('Unable to determine the Nova Play Android package name');
+      throw new Error('Unable to determine the CineBox Android package name');
     }
 
     await IntentLauncher.startActivityAsync(
@@ -604,7 +604,7 @@ class NotificationService {
           await this.displayUpdateNotification({
             id: 'downloadComplete',
             title: 'Install permission required',
-            body: 'Allow Nova Play to install unknown apps, then tap to retry',
+            body: 'Allow CineBox to install unknown apps, then tap to retry',
             data: {filePath: apkPath, action: 'install'},
           });
           return;

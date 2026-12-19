@@ -40,7 +40,7 @@ module.exports = () => {
       [
         'expo-camera',
         {
-          cameraPermission: 'Allow Nova Play to scan receiver QR codes.',
+          cameraPermission: 'Allow CineBox to scan receiver QR codes.',
           recordAudioAndroid: false,
         },
       ],
@@ -156,9 +156,9 @@ module.exports = () => {
   ];
   return {
     expo: {
-      name: 'Nova Play',
+      name: 'CineBox',
       scheme: [APP_SCHEME, 'vega-cast', 'vega'],
-      displayName: 'Nova Play',
+      displayName: 'CineBox',
       jsEngine: 'hermes',
       newArchEnabled: true,
       autolinking: {exclude: ['expo-splash-screen']},

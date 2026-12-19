@@ -424,13 +424,13 @@ export const parseBackup = (text: string): VegaBackup => {
   try {
     data = JSON.parse(text);
   } catch {
-    throw new Error('This file is not a Nova Play backup');
+    throw new Error('This file is not a CineBox backup');
   }
   if (data?.app !== 'vega' || typeof data.version !== 'number') {
-    throw new Error('This file is not a Nova Play backup');
+    throw new Error('This file is not a CineBox backup');
   }
   if (data.version > BACKUP_VERSION) {
-    throw new Error('This backup was made by a newer version of Nova Play');
+    throw new Error('This backup was made by a newer version of CineBox');
   }
   const {settings, providers, library, history, progress, followedShows, feed} = data;
   const settingsValid = settings !== undefined && settings !== null &&

@@ -479,7 +479,7 @@ const Settings = ({navigation}: Props) => {
                             navigation.navigate(result.route);
                             break;
                           default:
-                            navigation.navigate(result.route, {setting: result.target ?? (result.label === result.page || result.page === 'Nova Play' ? undefined : result.label)});
+                            navigation.navigate(result.route, {setting: result.target ?? (result.label === result.page || result.page === 'CineBox' ? undefined : result.label)});
                         }
                       }}
                     />
@@ -648,9 +648,9 @@ const Settings = ({navigation}: Props) => {
                   />
                 </SettingsSection>
 
-                <SettingsSection title="Nova Play">
+                <SettingsSection title="CineBox">
                   <SettingsRow
-                    title={isPlayStore ? 'About Nova Play' : 'About & updates'}
+                    title={isPlayStore ? 'About CineBox' : 'About & updates'}
                     description={isPlayStore ? 'Version and app details' : 'Version, updates, and diagnostics'}
                     icon="information-outline"
                     onPress={() => navigation.navigate('About')}

@@ -555,7 +555,7 @@ const DownloadBottomSheet = ({
 
           {/* External / Internal Button */}
           <SheetButton
-            accessibilityLabel={`${isAlwaysExternal ? 'Download in Nova Play' : 'Open externally'}: ${item.server || 'Unknown Server'}`}
+            accessibilityLabel={`${isAlwaysExternal ? 'Download in CineBox' : 'Open externally'}: ${item.server || 'Unknown Server'}`}
             activeOpacity={0.7}
             onPress={() => {
               if (isAlwaysExternal) {

@@ -150,15 +150,15 @@ const entries: SearchEntry[] = [
     'Export backup', 'Import backup', 'Erase all local data'].map(
     (label): SearchEntry => ({label, page: 'Data management', route: 'DataManagement'}),
   ),
-  {label: 'About & updates', page: 'Nova Play', route: 'About', keywords: 'app information version'},
-  ...['Version', 'Download updates in Nova Play', 'Check on startup', 'Update channel', 'Check for updates',
+  {label: 'About & updates', page: 'CineBox', route: 'About', keywords: 'app information version'},
+  ...['Version', 'Download updates in CineBox', 'Check on startup', 'Update channel', 'Check for updates',
     'OTA updates', 'Check for OTA update', 'Current bundle',
     'Detailed logging', 'Export logs', 'Clear logs'].map(
     (label): SearchEntry => ({
       label,
       page: 'About & updates',
       route: 'About',
-      standalone: ['Download updates in Nova Play', 'Check on startup', 'Update channel', 'Check for updates'].includes(label),
+      standalone: ['Download updates in CineBox', 'Check on startup', 'Update channel', 'Check for updates'].includes(label),
       phoneOnly: ['Detailed logging', 'Export logs', 'Clear logs'].includes(label),
       keywords:
         label === 'Update channel'
@@ -188,8 +188,8 @@ export function searchSettings(
       if (!platform.isPlayStore || entry.route !== 'About') return entry;
       return {
         ...entry,
-        label: entry.label === 'About & updates' ? 'About Nova Play' : entry.label,
-        page: entry.page === 'About & updates' ? 'About Nova Play' : entry.page,
+        label: entry.label === 'About & updates' ? 'About CineBox' : entry.label,
+        page: entry.page === 'About & updates' ? 'About CineBox' : entry.page,
       };
     })
     .filter(entry => {

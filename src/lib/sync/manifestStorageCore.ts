@@ -141,7 +141,7 @@ export const createMobileManifestStorage = <TLocation>(
     }
     const directory = await getSyncDirectory(location, true);
     if (!directory) {
-      throw new Error('Unable to create Nova Play sync directory');
+      throw new Error('Unable to create CineBox sync directory');
     }
     const fileName = `vega-${manifest.deviceId}.json`;
     const existing = await findChild(directory, fileName, 'file');
@@ -157,7 +157,7 @@ export const createMobileManifestStorage = <TLocation>(
     await driver.writeFile(fileUri, content);
     const written = await driver.readFile(fileUri);
     if (written !== content || !parseSyncManifest(written)) {
-      throw new Error('Nova Play sync manifest verification failed');
+      throw new Error('CineBox sync manifest verification failed');
     }
     return true;
   };

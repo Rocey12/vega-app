@@ -374,7 +374,7 @@ export const parseProviderBundleJson = (
     !Array.isArray(obj.providers)
   ) {
     throw new Error(
-      'This is a Nova Play backup file. Import it from Settings -> Backup & Restore.',
+      'This is a CineBox backup file. Import it from Settings -> Backup & Restore.',
     );
   }
 

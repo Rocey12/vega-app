@@ -178,7 +178,7 @@ const ExternalTitleMenuModal = ({
               />
               <MenuButton
                 icon="bookmark-plus-outline"
-                label="Save to Nova Play Library"
+                label="Save to CineBox Library"
                 onPress={() => {
                   onClose();
                   onSaveToLibrary();

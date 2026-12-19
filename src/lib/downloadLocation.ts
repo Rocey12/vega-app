@@ -24,7 +24,7 @@ const DOWNLOAD_LOCATION_PREFIX = 'download-location:';
 export const getTVDefaultDownloadLocation = (): PathDownloadLocation => ({
   type: 'path',
   path: `${RNFS.ExternalDirectoryPath || RNFS.DocumentDirectoryPath}/Vega Downloads`,
-  label: 'Nova Play app storage',
+  label: 'CineBox app storage',
 });
 
 export const serializeDownloadLocation = (
@@ -122,7 +122,7 @@ export const RESTRICTED_DOWNLOAD_LOCATION_MESSAGE =
   'Choose a subfolder (such as a folder inside Downloads) instead of the storage or Downloads root';
 
 export const UNREADABLE_DOWNLOAD_LOCATION_MESSAGE =
-  'Nova Play could not access that folder. Choose a different subfolder';
+  'CineBox could not access that folder. Choose a different subfolder';
 
 const showAndroidToast = (message: string) => {
   if (Platform.OS === 'android') {

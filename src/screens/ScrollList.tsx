@@ -119,7 +119,7 @@ const ScrollListCardBody = ({
           source={{
             uri:
               item.image ||
-              'https://placehold.jp/24/363636/ffffff/100x150.png?text=Nova+Play',
+              'https://placehold.jp/24/363636/ffffff/100x150.png?text=CineBox',
           }}
           resizeMode="cover"
           resizeMethod="resize"

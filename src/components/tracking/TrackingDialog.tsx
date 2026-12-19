@@ -98,8 +98,8 @@ function Removal({tracker, content, onClose, match, back}: MatchedProps & {back:
         disabled={remove.isPending} onPress={() => remove.mutate()}/>
       <Button label="Cancel" disabled={remove.isPending} onPress={() => setHistory(false)}/>
     </> : <>
-      <Label bold>Remove tracking in Nova Play</Label>
-      <Label>Clear this saved match and pending updates from Nova Play only. Your {label} list stays unchanged.</Label>
+      <Label bold>Remove tracking in CineBox</Label>
+      <Label>Clear this saved match and pending updates from CineBox only. Your {label} list stays unchanged.</Label>
       <Button label="Remove tracking" disabled={remove.isPending} onPress={() => remove.mutate()}/>
       {tracker.deleteHistory && <>
         <Label bold>{tracker.animeList ? `Delete from ${label}` : `Delete ${label} history`}</Label>

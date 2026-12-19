@@ -17,7 +17,7 @@ import {
   View,
 } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
-import {FlashList} from '@shopify/flash-list';
+import {FlashList, type FlashListRef} from '@shopify/flash-list';
 import Slider from '../../components/Slider';
 import {useBrowsingProvider, useVisibleInstalledProviders} from '../../lib/hooks/useVisibleProviders';
 import useTitlePreviewStore from '../../lib/zustand/titlePreviewStore';
@@ -49,6 +49,7 @@ import AppText from '../../components/ui/Text';
 import {useM3Colors} from '../../theme/M3PaletteContext';
 import {useThemeBackdrop} from '../../theme/ThemeBackdropContext';
 import {isLightHex} from '../../theme/seeds';
+import {CINEBOX_STYLE, isNetflixDark} from '../../theme/netflixStyle';
 import ContinueWatching from '../../components/ContinueWatching';
 import StatusBarScrim from '../../components/ui/StatusBarScrim';
 import {isTV} from '../../lib/tv/constants';
@@ -67,6 +68,18 @@ type HomeRow = {
   deferPosts?: boolean;
   ranked?: boolean;
 };
+
+// CineBox category chips. A chip is shown only when an existing home row
+// from the current provider matches it, and tapping it scrolls to that row,
+// so chips never invent filters the provider does not have.
+const CATEGORY_CHIPS: {label: string; match: RegExp}[] = [
+  {label: 'Trending', match: /trend|popular|top/i},
+  {label: 'Movie', match: /movie|film/i},
+  {label: 'TV', match: /\btv\b|series|shows?/i},
+  {label: 'Anime', match: /anime/i},
+  {label: 'ShortTV', match: /short/i},
+  {label: 'Kids', match: /kids|family|children/i},
+];
 
 const EMPTY_POSTS: Post[] = [];
 const EMPTY_HOME_DATA: HomePageData[] = [];
@@ -297,6 +310,22 @@ const Home = ({}: Props) => {
     provider.source?.author, provider.source?.url, provider.value, provider.version,
   ]), !isTV, isFocused);
   const providerValue = provider?.value;
+  const listRef = React.useRef<FlashListRef<HomeRow>>(null);
+  const categoryChips = useMemo(
+    () =>
+      CATEGORY_CHIPS.flatMap(chip => {
+        const index = staged.rows.findIndex(
+          row => chip.match.test(row.title) || chip.match.test(row.filter),
+        );
+        return index >= 0 ? [{label: chip.label, index}] : [];
+      }),
+    [staged.rows],
+  );
+  const scrollToRow = useCallback((index: number) => {
+    listRef.current
+      ?.scrollToIndex({index, animated: true, viewOffset: 96})
+      .catch(() => {});
+  }, []);
   const renderRow = useCallback(
     ({item}: {item: HomeRow}) => (
       <Slider
@@ -396,15 +425,68 @@ const Home = ({}: Props) => {
           isVisible={heroVisible && !searchOpen}
           onOpenDrawer={openDrawer}
         />
+        {categoryChips.length > 1 && (
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={{
+              gap: 8,
+              paddingHorizontal: 16,
+              paddingTop: 14,
+            }}>
+            {categoryChips.map((chip, chipIndex) => {
+              const cineDark = isNetflixDark(colors.background);
+              const selected = chipIndex === 0;
+              return (
+                <Pressable
+                  key={chip.label}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Go to ${chip.label}`}
+                  onPress={() => scrollToRow(chip.index)}
+                  style={{
+                    backgroundColor: selected
+                      ? CINEBOX_STYLE.accent
+                      : cineDark
+                        ? CINEBOX_STYLE.surfaceRaised
+                        : colors.surfaceContainerHigh,
+                    borderColor: cineDark
+                      ? 'rgba(255, 45, 85, 0.35)'
+                      : colors.outlineVariant,
+                    borderRadius: 999,
+                    borderWidth: 1,
+                    paddingHorizontal: 16,
+                    paddingVertical: 8,
+                  }}>
+                  <AppText
+                    role="labelLargeEmphasized"
+                    style={{
+                      color:
+                        selected || cineDark
+                          ? CINEBOX_STYLE.text
+                          : colors.onSurface,
+                    }}>
+                    {chip.label}
+                  </AppText>
+                </Pressable>
+              );
+            })}
+          </ScrollView>
+        )}
         {showContinueWatching && <ContinueWatching />}
       </>
     ),
     [
+      categoryChips,
+      colors.background,
+      colors.onSurface,
+      colors.outlineVariant,
+      colors.surfaceContainerHigh,
       drawerSceneActive,
       heroVisible,
       isDrawerOpen,
       openDrawer,
       pinned,
+      scrollToRow,
       searchOpen,
       showContinueWatching,
     ],
@@ -498,6 +580,7 @@ const Home = ({}: Props) => {
             )}
 
             <FlashList
+              ref={listRef}
               contentInsetAdjustmentBehavior="never"
               scrollEnabled={!holdPreviewActive}
               data={staged.rows}
@@ -529,6 +612,12 @@ const Home = ({}: Props) => {
                 )}
                 <Animated.View pointerEvents="box-none" style={[{marginHorizontal: 16, flexDirection: 'row', justifyContent: showMenu && !disableDrawer ? 'space-between' : 'flex-end'}, controlStyle]}>
                   {showMenu && !disableDrawer && <HeroTopButton icon="menu" iconColor={topIconColor} label="Open provider drawer" onPress={openDrawer} />}
+                  <View pointerEvents="none" style={{alignItems: 'center', bottom: 0, justifyContent: 'center', left: 0, position: 'absolute', right: 0, top: 0}}>
+                    <AppText style={{fontSize: 22, fontWeight: '900', letterSpacing: 0.4}}>
+                      <AppText style={{color: topIconColor, fontSize: 22, fontWeight: '900'}}>Cine</AppText>
+                      <AppText style={{color: CINEBOX_STYLE.accent, fontSize: 22, fontWeight: '900'}}>Box</AppText>
+                    </AppText>
+                  </View>
                   <HeroTopButton icon="magnify" iconColor={topIconColor} label={`Search in ${provider.display_name}`} onPress={() => setSearchOpen(true)} />
                 </Animated.View>
                 {(manualRefreshing || pullSpinnerVisible) && (

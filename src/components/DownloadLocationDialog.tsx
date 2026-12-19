@@ -19,8 +19,8 @@ const DownloadLocationDialog = ({
 }: DownloadLocationDialogProps) => {
   const message =
     Platform.OS === 'ios'
-      ? 'Choose the folder where Nova Play should save downloaded movies and episodes. Files will open so you can select a folder.'
-      : `Choose the folder where Nova Play should save downloaded movies and episodes. ${RESTRICTED_DOWNLOAD_LOCATION_MESSAGE}. Android will open its folder picker after you continue.`;
+      ? 'Choose the folder where CineBox should save downloaded movies and episodes. Files will open so you can select a folder.'
+      : `Choose the folder where CineBox should save downloaded movies and episodes. ${RESTRICTED_DOWNLOAD_LOCATION_MESSAGE}. Android will open its folder picker after you continue.`;
 
   return (
     <AppDialog

@@ -134,7 +134,7 @@ export function playbackReportDetails(args: {
     : [];
 
   return {
-    subtitle: `Nova Play ${args.version} · iOS`,
+    subtitle: `CineBox ${args.version} · iOS`,
     badges,
     streamRows,
     videoRows,
@@ -149,7 +149,7 @@ export function playbackReport(args: {
   error?: {codeLabel: string | null; isNetwork: boolean} | null;
 }) {
   const {info, error} = args;
-  const lines = ['Nova Play ' + args.version + ' · iOS'];
+  const lines = ['CineBox ' + args.version + ' · iOS'];
   const row = (label: string, value?: string) => lines.push(label + ': ' + (value || 'Not reported'));
   row('Server', known(args.server, serverOptions) || 'Other');
   row('Playback route', known(info?.route, ['loopback', 'remoteBypass', 'direct', 'none']));

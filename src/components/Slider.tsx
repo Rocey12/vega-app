@@ -45,8 +45,8 @@ const saveRowOffset = (key: string, offset: number) => {
 
 const SliderSeparator = () => <View style={{width: 8}} />;
 
-// Giant outlined rank numeral (Netflix Top 10 style), presentation only.
-// RN has no text stroke, so offset grey copies sit behind a black fill copy.
+// Giant outlined rank numeral (CineBox Top 10 style), presentation only.
+// RN has no text stroke, so offset accent copies sit behind a navy fill copy.
 const TopTenRank = memo(
   ({rank, posterHeight}: {rank: number; posterHeight: number}) => {
     const label = String(rank);
@@ -78,13 +78,13 @@ const TopTenRank = memo(
             key={i}
             style={[
               base,
-              {color: '#595959', left: x, position: 'absolute', bottom: y},
+              {color: NETFLIX_STYLE.accent, left: x, position: 'absolute', bottom: y},
             ]}>
             {label}
           </AppText>
         ))}
         <AppText
-          style={[base, {color: '#000000', bottom: 0, position: 'absolute'}]}>
+          style={[base, {color: NETFLIX_STYLE.background, bottom: 0, position: 'absolute'}]}>
           {label}
         </AppText>
       </View>

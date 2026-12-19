@@ -129,7 +129,7 @@ export const DevicePickerModal: React.FC<DevicePickerModalProps> = ({
     if(connectedDevice?.id===device.id&&connectedDevice.type==='vega-cast'){onClose();return;}
     setConnectingId(device.id);setConnectError(undefined);
     try{const receiverId=device.paired?device.id:await vegaCastService.pair(device);await remotePlaybackManager.connectVegaCast(receiverId);onClose();}
-    catch(error){if(error instanceof Error&&error.message==='Pairing canceled')return;setConnectError(error instanceof Error?error.message:'Unable to connect to Nova Play Cast');}
+    catch(error){if(error instanceof Error&&error.message==='Pairing canceled')return;setConnectError(error instanceof Error?error.message:'Unable to connect to CineBox Cast');}
     finally{setConnectingId(null);}
   };
   const handlePair=async(invitation:string)=>{
@@ -182,12 +182,12 @@ export const DevicePickerModal: React.FC<DevicePickerModalProps> = ({
         </AppText>
       )}
 
-      <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',paddingRight:8}}><RemoteSheetSectionLabel text="Nova Play Cast" /><View style={{flexDirection:'row',alignItems:'center',gap:12}}><IconButton icon="qrcode-scan" label="Scan Nova Play Cast QR code" contentColor={colors.onSurfaceVariant} disabled={pairingState.pairing} onPress={()=>setScannerOpen(true)}/><IconButton icon="information-outline" label="Nova Play Cast connection info" contentColor={colors.onSurfaceVariant} onPress={()=>{setLinkCopied(false);setShowCastInfo(true);}}/></View></View>
+      <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',paddingRight:8}}><RemoteSheetSectionLabel text="CineBox Cast" /><View style={{flexDirection:'row',alignItems:'center',gap:12}}><IconButton icon="qrcode-scan" label="Scan CineBox Cast QR code" contentColor={colors.onSurfaceVariant} disabled={pairingState.pairing} onPress={()=>setScannerOpen(true)}/><IconButton icon="information-outline" label="CineBox Cast connection info" contentColor={colors.onSurfaceVariant} onPress={()=>{setLinkCopied(false);setShowCastInfo(true);}}/></View></View>
       {vegaReceivers.map(device=><View key={device.id} style={{flexDirection:'row',alignItems:'center'}}><View style={{flex:1,minWidth:0}}><RemoteSheetOption icon="television-play" title={device.name}
         supportingText={connectingId===device.id?(pairingState.pairing?'Confirm the number on your receiver…':'Connecting…'):device.paired?'Paired':'Available'}
         selected={connectedDevice?.type==='vega-cast'&&connectedDevice.id===device.id}
         onPress={()=>{if(!pairingState.pairing)void handleSelectVega(device);}}/></View>{device.paired&&!(connectedDevice?.type==='vega-cast'&&connectedDevice.id===device.id)&&<IconButton icon="delete-outline" label={`Forget ${device.name}`} contentColor={colors.error} disabled={pairingState.pairing||connectingId===device.id} onPress={()=>Alert.alert('Forget receiver?',`Remove the saved pairing for ${device.name}? You will need to pair again. Current playback will continue.`,[{text:'Cancel',style:'cancel'},{text:'Forget',style:'destructive',onPress:()=>vegaCastService.forget(device.id)}])}/>}</View>)}
-      {!vegaReceivers.length&&<RemoteSheetEmpty text={discoveringVega?'Searching for Nova Play Cast receivers…':'No receivers found'}/>}
+      {!vegaReceivers.length&&<RemoteSheetEmpty text={discoveringVega?'Searching for CineBox Cast receivers…':'No receivers found'}/>}
       <View style={{paddingHorizontal:16,paddingTop:8,paddingBottom:16,gap:10}}>
         {!!pairingState.confirmation&&pairingState.pairing&&<AppText role="bodyMedium" style={{color:colors.primary}}>Confirm {pairingState.confirmation} on receiver</AppText>}
 
@@ -241,7 +241,7 @@ export const DevicePickerModal: React.FC<DevicePickerModalProps> = ({
       {visible&&scannerOpen&&<VegaCastScanner onClose={()=>setScannerOpen(false)} onScan={invitation=>{setScannerOpen(false);void handlePair(invitation);}}/>}
       <AppDialog
         visible={visible&&showCastInfo}
-        title="Nova Play Cast"
+        title="CineBox Cast"
         message={`Open this link on your TV or computer, then select the receiver or scan its QR code.\n\n[${castPageUrl}](${castPageUrl})`}
         messageFormat="markdown"
         primary={colors.primary}

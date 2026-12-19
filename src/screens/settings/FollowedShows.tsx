@@ -452,7 +452,7 @@ export default function FollowedShows({navigation}: Props) {
         <SettingsSection title="Updates">
           <SettingsRow
             title="Automatic updates"
-            description={Platform.OS === 'ios' ? `${getEpisodeUpdateIntervalLabel(updateInterval)} · checked when Nova Play opens` : getEpisodeUpdateIntervalLabel(updateInterval)}
+            description={Platform.OS === 'ios' ? `${getEpisodeUpdateIntervalLabel(updateInterval)} · checked when CineBox opens` : getEpisodeUpdateIntervalLabel(updateInterval)}
             icon="update"
             onPress={() => setShowIntervalDialog(true)}
           />

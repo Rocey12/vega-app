@@ -562,7 +562,7 @@ class NotificationService {
     }
     const packageName = this.getAndroidPackageName();
     if (!packageName) {
-      throw new Error('Unable to determine the Vega Android package name');
+      throw new Error('Unable to determine the Nova Play Android package name');
     }
 
     await IntentLauncher.startActivityAsync(

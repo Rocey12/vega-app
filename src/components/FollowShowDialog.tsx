@@ -188,7 +188,7 @@ export default function FollowShowDialog({
       <AppText
         role="bodyMedium"
         style={{color: colors.onSurfaceVariant, marginBottom: 16}}>
-        Vega checks {providerName} periodically for new episodes in the chosen
+        Nova Play checks {providerName} periodically for new episodes in the chosen
         season and notifies you when one drops.
       </AppText>
 

@@ -19,7 +19,7 @@ const SettingsSection = ({
   const netflixDark = isNetflixDark(colors.background);
 
   return (
-    <View style={{marginBottom: 22}}>
+    <View style={{marginBottom: 26}}>
       <View
         style={{
           marginBottom: 8,
@@ -28,7 +28,18 @@ const SettingsSection = ({
           alignItems: 'center',
           justifyContent: 'space-between',
         }}>
-        <AppText
+        <View style={{flexDirection: 'row', alignItems: 'center', gap: 8}}>
+          {netflixDark ? (
+            <View
+              style={{
+                width: 3,
+                height: 14,
+                borderRadius: 2,
+                backgroundColor: NETFLIX_STYLE.accent,
+              }}
+            />
+          ) : null}
+          <AppText
           role="labelMedium"
           style={{
             color: netflixDark ? NETFLIX_STYLE.textMuted : colors.onSurfaceVariant,
@@ -37,12 +48,13 @@ const SettingsSection = ({
             fontWeight: '600',
           }}>
           {title}
-        </AppText>
+          </AppText>
+        </View>
         {headerAction}
       </View>
       <View
         style={{
-          borderRadius: 16,
+          borderRadius: 12,
           overflow: 'hidden',
           backgroundColor: netflixDark ? NETFLIX_STYLE.surface : colors.surfaceContainerLow,
           borderWidth: StyleSheet.hairlineWidth,

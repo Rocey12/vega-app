@@ -406,12 +406,12 @@ const Library = () => {
 
     showAppDialog({
       title: isLocalImports
-        ? 'Forget from Vega?'
+        ? 'Forget from Nova Play?'
         : activeCollection
         ? `Remove from ${activeCollection.name}?`
         : 'Remove from Library?',
       message: isLocalImports
-        ? `Forget ${titles} from Vega, including saved progress, metadata and links? Your files and online lists will stay untouched.`
+        ? `Forget ${titles} from Nova Play, including saved progress, metadata and links? Your files and online lists will stay untouched.`
         : activeCollection
         ? `Remove ${titles} from ${activeCollection.name}? Titles in other categories stay in your library.`
         : `Remove ${titles} from your library and all categories?` +
@@ -1172,7 +1172,7 @@ const Library = () => {
 
             <TVFocusable
               accessibilityRole="button"
-              accessibilityLabel={isLocalImports ? 'Forget from Vega' : 'Remove selected items'}
+              accessibilityLabel={isLocalImports ? 'Forget from Nova Play' : 'Remove selected items'}
               disabled={selectedLinks.size === 0}
               onPress={handleDeletePress}
               borderRadius={16}

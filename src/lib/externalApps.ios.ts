@@ -22,7 +22,7 @@ export async function openExternalApp(kind: ExternalAppKind, url: string, _mime:
   // URL schemes cannot carry arbitrary authentication headers. Never report
   // success for a stream that is known to depend on them.
   if (headers && Object.keys(headers).some(key => ['cookie', 'authorization', 'referer', 'origin'].includes(key.toLowerCase()))) {
-    throw new Error('This link needs request headers. Use Vega’s built-in player or download the file and share it.');
+    throw new Error('This link needs request headers. Use Nova Play’s built-in player or download the file and share it.');
   }
   const apps = await listExternalApps(kind);
   let selected = getExternalApp(kind);

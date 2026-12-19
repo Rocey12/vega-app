@@ -479,7 +479,7 @@ const Settings = ({navigation}: Props) => {
                             navigation.navigate(result.route);
                             break;
                           default:
-                            navigation.navigate(result.route, {setting: result.target ?? (result.label === result.page || result.page === 'Vega' ? undefined : result.label)});
+                            navigation.navigate(result.route, {setting: result.target ?? (result.label === result.page || result.page === 'Nova Play' ? undefined : result.label)});
                         }
                       }}
                     />

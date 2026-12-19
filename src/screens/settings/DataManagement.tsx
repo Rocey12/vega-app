@@ -171,7 +171,7 @@ export default function DataManagement({navigation}: Props) {
     showAppDialog({
       title: 'Erase all local data?',
       message:
-        'This permanently erases every Vega MMKV store, including settings, installed provider data, Library, Continue watching, download records, and cached state. This cannot be undone. Downloaded media files on disk are not deleted.',
+        'This permanently erases every Nova Play MMKV store, including settings, installed provider data, Library, Continue watching, download records, and cached state. This cannot be undone. Downloaded media files on disk are not deleted.',
       variant: 'error',
       actions: [
         {label: 'Cancel'},
@@ -205,7 +205,7 @@ export default function DataManagement({navigation}: Props) {
       showAppDialog({
         title: 'Restore backup?',
         message:
-          `This restores ${getBackupSectionLabels(backup).join(', ')}. Sections absent from the backup stay unchanged. Vega will restart after restoring.`,
+          `This restores ${getBackupSectionLabels(backup).join(', ')}. Sections absent from the backup stay unchanged. Nova Play will restart after restoring.`,
         actions: [
           {label: 'Cancel'},
           {

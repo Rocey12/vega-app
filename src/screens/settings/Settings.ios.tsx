@@ -205,7 +205,7 @@ const Settings = ({navigation}: Props) => {
                               setting:
                                 result.target ??
                                 (result.label === result.page ||
-                                result.page === 'Vega'
+                                result.page === 'Nova Play'
                                   ? undefined
                                   : result.label),
                             });

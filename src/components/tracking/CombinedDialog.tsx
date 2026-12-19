@@ -190,8 +190,8 @@ export function CombinedDialog({content, confirmation, onClose, openSwitcher}: P
         </>}
         <Button label="Cancel" disabled={deletePending} onPress={close}/>
       </> : <>
-        <Label bold>Remove tracking in Vega</Label>
-        <Label>Clear saved matches and pending updates from Vega only. Your online lists stay unchanged.</Label>
+        <Label bold>Remove tracking in Nova Play</Label>
+        <Label>Clear saved matches and pending updates from Nova Play only. Your online lists stay unchanged.</Label>
         <Button label="Remove both matches" onPress={() => {
           for (const service of animeServices) {
             cancelPending(service, content);

@@ -109,7 +109,7 @@ const downloadUpdate = async (
       title: 'Update downloaded',
       message: error ?? (allowed
         ? 'The update is ready to install.'
-        : 'Allow Vega to install unknown apps in Android settings, then return here to install the update.'),
+        : 'Allow Nova Play to install unknown apps in Android settings, then return here to install the update.'),
       actions: [
         ...secondaryActions,
         {

@@ -64,7 +64,7 @@ const SettingsRowContent = ({
       }}>
       {icon ? (
         <View
-          className="mr-4 h-10 w-10 items-center justify-center rounded-full"
+          className="mr-4 h-10 w-10 items-center justify-center rounded-xl"
           style={{
             backgroundColor: isNetflixDark(colors.background)
               ? NETFLIX_STYLE.accentSoft
@@ -83,7 +83,12 @@ const SettingsRowContent = ({
         </View>
       ) : null}
       <View className="mr-3 flex-1">
-        <AppText role="bodyLarge" className="text-m3-on-surface">
+        <AppText
+          role="bodyLarge"
+          className="text-m3-on-surface"
+          style={{
+            fontWeight: isNetflixDark(colors.background) ? '600' : undefined,
+          }}>
           {title}
         </AppText>
         {description ? (

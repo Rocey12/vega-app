@@ -173,7 +173,7 @@ export function getMatchingMandatoryUpdate(
     title: validText(title, 100) ? title.trim() : 'Update required',
     message: validText(message, 2000)
       ? message.trim()
-      : 'A newer version of Vega is required to continue. Please update now.',
+      : 'A newer version of Nova Play is required to continue. Please update now.',
     playStoreUrl: parsedPlayStoreUrl,
     githubUrl: parsedGithubUrl,
     iosUrl: parsedIosUrl ?? parsedGithubUrl,
@@ -260,7 +260,7 @@ const showBlockingPlayDialog = (
   const title = policy?.title ?? 'Update required';
   const message =
     policy?.message ??
-    'Please update Vega from Google Play to continue using the app.';
+    'Please update Nova Play from Google Play to continue using the app.';
   const fallbackUrl = policy?.playStoreUrl ?? DEFAULT_PLAY_STORE_URL;
 
   showAppDialog({

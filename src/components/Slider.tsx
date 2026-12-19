@@ -382,9 +382,9 @@ const Slider = ({
           style={{
             color: netflixDark ? NETFLIX_STYLE.text : colors.onBackground,
             flex: 1,
-            fontSize: netflixDark ? 20 : undefined,
+            fontSize: netflixDark ? 21 : undefined,
             fontWeight: '800',
-            letterSpacing: netflixDark ? 0.3 : undefined,
+            letterSpacing: netflixDark ? 0.2 : undefined,
             marginRight: 12,
             minWidth: 0,
           }}

@@ -15,7 +15,7 @@ const native: NativePresence | undefined =
 export const DISCORD_LARGE_IMAGE =
   'https://cdn.discordapp.com/app-icons/1583006561654022216/4c017bf292adf95ef593352622d5b655.png?size=512';
 
-export const DISCORD_BUTTON_LABEL = 'Get Vega';
+export const DISCORD_BUTTON_LABEL = 'Get Nova Play';
 export const DISCORD_BUTTON_URL = 'https://vega-app.in';
 
 /** True when this build includes the Discord Social SDK. */
@@ -194,12 +194,12 @@ export function buildWatchingPayload(
   const hasPoster = largeImage !== DISCORD_LARGE_IMAGE;
 
   const payload: DiscordPresencePayload = {
-    details: normalizeDiscordText(input.title) ?? 'Watching Vega',
+    details: normalizeDiscordText(input.title) ?? 'Watching Nova Play',
     state: normalizeDiscordText(rawState),
     largeImage,
     largeText: normalizeDiscordText(parsed.largeText),
     smallImage: hasPoster ? DISCORD_LARGE_IMAGE : null,
-    smallText: hasPoster ? 'Vega' : null,
+    smallText: hasPoster ? 'Nova Play' : null,
     buttonLabel: DISCORD_BUTTON_LABEL,
     buttonUrl: DISCORD_BUTTON_URL,
     startSeconds: null,

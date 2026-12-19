@@ -73,7 +73,7 @@ const GitHubStarButton = ({primary}: GitHubStarButtonProps) => {
       onLayout={isTV ? () => setButtonHandle(findNodeHandle(buttonRef.current)) : undefined}
       nextFocusDown={isTV ? buttonHandle ?? undefined : undefined}
       accessibilityRole="button"
-      accessibilityLabel="Star Vega on GitHub"
+      accessibilityLabel="Star Nova Play on GitHub"
       focusable={isTV ? true : undefined}
       isTVSelectable={isTV ? true : undefined}
       onFocus={isTV ? () => setIsFocused(true) : undefined}

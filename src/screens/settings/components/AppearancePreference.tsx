@@ -356,7 +356,7 @@ const AppearancePreference = () => {
               role="bodySmall"
               style={[styles.blockDescription, {color: colors.onSurfaceVariant}]}>
               {isTV
-                ? 'Choose the icon color shown on your home screen. It applies after you leave Vega.'
+                ? 'Choose the icon color shown on your home screen. It applies after you leave Nova Play.'
                 : 'Choose the icon color shown on your home screen'}
             </AppText>
             <View style={styles.swatchRow}>

@@ -150,7 +150,7 @@ const entries: SearchEntry[] = [
     'Export backup', 'Import backup', 'Erase all local data'].map(
     (label): SearchEntry => ({label, page: 'Data management', route: 'DataManagement'}),
   ),
-  {label: 'About & updates', page: 'Vega', route: 'About', keywords: 'app information version'},
+  {label: 'About & updates', page: 'Nova Play', route: 'About', keywords: 'app information version'},
   ...['Version', 'Download updates in Nova Play', 'Check on startup', 'Update channel', 'Check for updates',
     'OTA updates', 'Check for OTA update', 'Current bundle',
     'Detailed logging', 'Export logs', 'Clear logs'].map(

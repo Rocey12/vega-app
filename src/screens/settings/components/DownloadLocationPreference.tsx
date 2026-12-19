@@ -100,7 +100,7 @@ const DownloadLocationPreference = ({
         />
         <SettingsRow
           title="Reset download location"
-          description={Platform.OS === 'ios' ? 'Use On My iPhone / Vega / Downloads' : isTV ? 'Use Vega app storage' : 'Choose a folder again on the next download'}
+          description={Platform.OS === 'ios' ? 'Use On My iPhone / Nova Play / Downloads' : isTV ? 'Use Nova Play app storage' : 'Choose a folder again on the next download'}
           divider={false}
           icon="restore"
           onPress={() => {

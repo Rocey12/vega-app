@@ -83,7 +83,7 @@ export function formatOtaProvenanceMarkdown(
     lines.push(`- Bundle SHA-256: \`${formattedHash}\``);
   }
 
-  lines.push('- Signature: Verified against embedded Vega public key');
+  lines.push('- Signature: Verified against embedded Nova Play public key');
   return lines.join('\n');
 }
 
@@ -151,7 +151,7 @@ async function downloadAndApplyOta(ota?: VegaOtaMetadata): Promise<void> {
 
     showAppDialog({
       title: `Update ready (${ota?.shortSha || 'verified'})`,
-      message: 'The verified bundle has been downloaded. Restart Vega to apply it now, or it will apply on your next restart.',
+      message: 'The verified bundle has been downloaded. Restart Nova Play to apply it now, or it will apply on your next restart.',
       actions: [
         {label: 'Later'},
         {
@@ -234,7 +234,7 @@ export async function checkForOtaUpdate(options: {
 
       showAppDialog({
         title: 'OTA update available',
-        message: ota?.releaseNotes || 'A new version of Vega is ready to install.',
+        message: ota?.releaseNotes || 'A new version of Nova Play is ready to install.',
         messageFormat: 'markdown',
         actions: [
           {

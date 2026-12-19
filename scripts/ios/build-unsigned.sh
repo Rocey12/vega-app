@@ -38,7 +38,7 @@ scheme=${IOS_SCHEME:-Vega}
 xcodebuild -resolvePackageDependencies -workspace "$workspace" -scheme "$scheme" \
   -clonedSourcePackagesDirPath "$PWD/artifacts/ios/SourcePackages"
 python3 - <<'PYEOF'
-import glob, pathlib, re, sys
+import glob, os, pathlib, re, stat, sys
 pattern = re.compile(
     r"return nals\.flatMap \{ nal in\s*"
     r"\[UInt8\(nal\.count >> 24 & 0xFF\), UInt8\(nal\.count >> 16 & 0xFF\), UInt8\(nal\.count >> 8 & 0xFF\),\s*"
@@ -61,6 +61,7 @@ for hit in hits:
     text = path.read_text()
     patched, count = pattern.subn(new, text)
     if count:
+        os.chmod(path, path.stat().st_mode | stat.S_IWUSR)
         path.write_text(patched)
         print(f'Patched {hit}')
     elif 'var packet: [UInt8] = []' in text:

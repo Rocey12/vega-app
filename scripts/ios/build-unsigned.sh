@@ -60,6 +60,11 @@ for hit in hits:
     path = pathlib.Path(hit)
     text = path.read_text()
     patched, count = pattern.subn(new, text)
+    median_old = "            let sorted = steps.map { $0[keyPath: key] }.sorted()"
+    median_new = "            var sorted: [Double] = []\n            for step in steps { sorted.append(step[keyPath: key]) }\n            sorted.sort()"
+    if median_old in patched:
+        patched = patched.replace(median_old, median_new)
+        count += 1
     if count:
         os.chmod(path, path.stat().st_mode | stat.S_IWUSR)
         path.write_text(patched)

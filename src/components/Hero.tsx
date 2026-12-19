@@ -746,6 +746,35 @@ const Hero = memo(
             </Animated.View>
           ) : null}
 
+          {!externalControls && !isLight && !isTV ? (
+            <View
+              pointerEvents="none"
+              style={{
+                alignItems: 'center',
+                height: 48,
+                justifyContent: 'center',
+                left: 64,
+                position: 'absolute',
+                right: 64,
+                top: insets.top + 6,
+                zIndex: 29,
+              }}>
+              <AppText
+                role="titleLargeEmphasized"
+                style={{
+                  color: NETFLIX_STYLE.accent,
+                  fontSize: 20,
+                  fontWeight: '900',
+                  letterSpacing: 2.5,
+                  textShadowColor: 'rgba(0,0,0,0.65)',
+                  textShadowOffset: {width: 0, height: 1},
+                  textShadowRadius: 6,
+                }}>
+                NOVA PLAY
+              </AppText>
+            </View>
+          ) : null}
+
           {!externalControls && <TVFocusGuide
             trapFocusUp={true}
             style={{

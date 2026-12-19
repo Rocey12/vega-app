@@ -315,7 +315,7 @@ export const checkForUpdate = async (
   showToast: boolean = true,
 ): Promise<boolean> => {
   if (Platform.OS === 'ios') {
-    if (showToast) showAppDialog({title: 'iOS updates', message: 'Install a newer signed Vega iOS build using the same signing service or TestFlight you used to install this version.', actions: [{label: 'OK'}]});
+    if (showToast) showAppDialog({title: 'iOS updates', message: 'Install a newer signed Nova Play iOS build using the same signing service or TestFlight you used to install this version.', actions: [{label: 'OK'}]});
     setUpdateLoading(false); return false;
   }
   if (isPlayStoreBuild()) {
@@ -560,7 +560,7 @@ const About = ({navigation}: any) => {
             <AppText
               role="headlineLargeEmphasized"
               className="text-m3-on-background">
-              {isPlayStore ? 'About Vega' : 'About & updates'}
+              {isPlayStore ? 'About Nova Play' : 'About & updates'}
             </AppText>
           </View>
           <AppText role="bodyLarge" className="mt-1 text-m3-on-surface-variant">
@@ -575,7 +575,7 @@ const About = ({navigation}: any) => {
 
           <SettingsRow
             title="Version"
-            description={`Vega ${Application.nativeApplicationVersion || ''}`}
+            description={`Nova Play ${Application.nativeApplicationVersion || ''}`}
             icon="information-outline"
             divider={isPlayStore}
             trailing={<View />}
@@ -588,8 +588,8 @@ const About = ({navigation}: any) => {
               <SettingsSwitchRow
                 ref={autoDownloadRef}
                 nextFocusUp={backHandle}
-                title="Download updates in Vega"
-                description="Download releases in Vega when you select Update"
+                title="Download updates in Nova Play"
+                description="Download releases in Nova Play when you select Update"
                 value={autoDownload}
                 onValueChange={next => {
                   setAutoDownload(next);
@@ -598,7 +598,7 @@ const About = ({navigation}: any) => {
               />
               <SettingsSwitchRow
                 title="Check on startup"
-                description="Look for a new release when Vega opens"
+                description="Look for a new release when Nova Play opens"
                 value={autoCheckUpdate}
                 onValueChange={next => {
                   setAutoCheckUpdate(next);
@@ -710,7 +710,7 @@ const About = ({navigation}: any) => {
             paddingVertical: 24,
             textAlign: 'center',
           }}>
-          Vega uses TMDB and the TMDB APIs but is not endorsed, certified, or
+          Nova Play uses TMDB and the TMDB APIs but is not endorsed, certified, or
           otherwise approved by TMDB.
         </AppText>
       </SettingsSearchScrollView>

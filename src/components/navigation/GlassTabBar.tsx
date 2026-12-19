@@ -301,7 +301,7 @@ export const GlassTabBar = React.memo(function GlassTabBar({
                 !isLight &&
                   !ambientBackdrop && {
                     backgroundColor: NETFLIX_STYLE.accentSoft,
-                    borderColor: 'rgba(229, 9, 20, 0.35)',
+                    borderColor: 'rgba(229, 9, 20, 0.55)',
                   },
                 ambientBackdrop && {
                   backgroundColor: ambientBackdrop.glassSelection,

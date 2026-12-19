@@ -40,7 +40,7 @@ module.exports = () => {
       [
         'expo-camera',
         {
-          cameraPermission: 'Allow Vega to scan receiver QR codes.',
+          cameraPermission: 'Allow Nova Play to scan receiver QR codes.',
           recordAudioAndroid: false,
         },
       ],
@@ -156,9 +156,9 @@ module.exports = () => {
   ];
   return {
     expo: {
-      name: 'Vega',
+      name: 'Nova Play',
       scheme: [APP_SCHEME, 'vega-cast', 'vega'],
-      displayName: 'Vega',
+      displayName: 'Nova Play',
       jsEngine: 'hermes',
       newArchEnabled: true,
       autolinking: {exclude: ['expo-splash-screen']},

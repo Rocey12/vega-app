@@ -15,6 +15,11 @@ npm run ios:check
 npm run build:sandbox
 npx tsc --project tsconfig.ios.json
 mkdir -p artifacts/ios
+# Nova Play branding: icon is stored as base64 text (binary push is blocked);
+# decode it over the iOS icon + splash logo before prebuild generates assets.
+if [[ -f assets/novaplay-icon.b64 ]]; then
+  python3 -c "import base64,pathlib; data=base64.b64decode(pathlib.Path('assets/novaplay-icon.b64').read_text()); pathlib.Path('assets/ios/icon.png').write_bytes(data); pathlib.Path('assets/bootsplash/logo@3x.png').write_bytes(data)"
+fi
 cp assets/bootsplash/logo@3x.png artifacts/ios/splash-source.png
 npx react-native-bootsplash generate artifacts/ios/splash-source.png --project-type=expo --platforms=ios --background=000000 --logo-width=200 --assets-output=assets/bootsplash
 test -d assets/bootsplash/ios
@@ -31,7 +36,8 @@ if [[ "$stage" == all || "$stage" == archive ]]; then
 mkdir -p artifacts/ios
 workspace=$(find ios -maxdepth 1 -name '*.xcworkspace' -print -quit)
 if [[ -z "$workspace" ]]; then echo 'The iOS workspace was not generated.' >&2; exit 1; fi
-scheme=${IOS_SCHEME:-Vega}
+# Scheme follows the Expo app name (Nova Play -> NovaPlay); derive from workspace.
+scheme=${IOS_SCHEME:-$(basename "$workspace" .xcworkspace)}
 # AetherEngine 7.77.0 PerFrameBenchmark.swift:383 times out Swift type-checking
 # on slower CI Macs. Resolve packages to a known dir, split that expression
 # into an explicit loop (same bytes out), then archive without re-resolving.

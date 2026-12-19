@@ -47,45 +47,50 @@ const SliderSeparator = () => <View style={{width: 8}} />;
 
 // Giant outlined rank numeral (Netflix Top 10 style), presentation only.
 // RN has no text stroke, so offset grey copies sit behind a black fill copy.
-const TopTenRank = memo(({rank}: {rank: number}) => {
-  const label = String(rank);
-  const base = {
-    fontSize: rank === 10 ? 118 : 150,
-    fontWeight: '900' as const,
-    letterSpacing: rank === 10 ? -14 : 0,
-    lineHeight: 168,
-  };
-  return (
-    <View
-      accessibilityElementsHidden
-      importantForAccessibility="no-hide-descendants"
-      style={{
-        height: 186,
-        justifyContent: 'flex-end',
-        marginRight: rank === 10 ? -30 : -20,
-        width: rank === 10 ? 104 : 72,
-      }}>
-      {[
-        [-3, 0],
-        [3, 0],
-        [0, -3],
-        [0, 3],
-      ].map(([x, y], i) => (
+const TopTenRank = memo(
+  ({rank, posterHeight}: {rank: number; posterHeight: number}) => {
+    const label = String(rank);
+    const isTen = rank === 10;
+    const base = {
+      fontSize: isTen ? 100 : 132,
+      fontWeight: '900' as const,
+      letterSpacing: isTen ? -8 : 0,
+      lineHeight: isTen ? 108 : 140,
+    };
+    return (
+      <View
+        accessibilityElementsHidden
+        importantForAccessibility="no-hide-descendants"
+        style={{
+          // Card has 6dp top padding before the poster starts; matching it
+          // here keeps the numeral's base level with the poster's bottom.
+          height: posterHeight + 6,
+          marginRight: isTen ? -18 : -14,
+          width: isTen ? 112 : 78,
+        }}>
+        {[
+          [-2.5, 0],
+          [2.5, 0],
+          [0, -2.5],
+          [0, 2.5],
+        ].map(([x, y], i) => (
+          <AppText
+            key={i}
+            style={[
+              base,
+              {color: '#595959', left: x, position: 'absolute', bottom: y},
+            ]}>
+            {label}
+          </AppText>
+        ))}
         <AppText
-          key={i}
-          style={[
-            base,
-            {color: '#595959', left: x, position: 'absolute', bottom: -14 + y},
-          ]}>
+          style={[base, {color: '#000000', bottom: 0, position: 'absolute'}]}>
           {label}
         </AppText>
-      ))}
-      <AppText style={[base, {color: '#000000', bottom: -14, position: 'absolute'}]}>
-        {label}
-      </AppText>
-    </View>
-  );
-});
+      </View>
+    );
+  },
+);
 
 // One memoized cell per post, so the press handler stays stable and
 // MediaPosterCard skips re-rendering when the list re-renders.
@@ -159,8 +164,8 @@ const SliderPosterItem = memo(
       return card;
     }
     return (
-      <View style={{alignItems: 'flex-end', flexDirection: 'row'}}>
-        <TopTenRank rank={rank} />
+      <View style={{alignItems: 'flex-start', flexDirection: 'row'}}>
+        <TopTenRank rank={rank} posterHeight={cardWidth / ratio} />
         <View>
           {card}
           <View
@@ -168,12 +173,18 @@ const SliderPosterItem = memo(
             importantForAccessibility="no-hide-descendants"
             style={{
               backgroundColor: NETFLIX_STYLE.accent,
-              borderBottomLeftRadius: 4,
+              borderRadius: 4,
+              // Fully inside the poster: card top padding (6) + 6dp inset.
+              // zIndex/elevation keep it above the poster card (zIndex 1).
+              elevation: 3,
+              minWidth: 28,
               paddingHorizontal: 5,
               paddingVertical: 2,
               position: 'absolute',
-              right: 0,
-              top: 0,
+              // Top-left avoids the rating corner tag at top-right.
+              left: 6,
+              top: 12,
+              zIndex: 3,
             }}>
             <AppText
               style={{
@@ -358,7 +369,7 @@ const Slider = ({
   return (
     <TVFocusGuide
       autoFocus={false}
-      style={{gap: 10, marginTop: 24, overflow: 'visible'}}>
+      style={{gap: netflixDark ? 12 : 10, marginTop: netflixDark ? 28 : 24, overflow: 'visible'}}>
       <View
         style={{
           alignItems: 'center',
@@ -371,9 +382,9 @@ const Slider = ({
           style={{
             color: netflixDark ? NETFLIX_STYLE.text : colors.onBackground,
             flex: 1,
-            fontSize: netflixDark ? 19 : undefined,
+            fontSize: netflixDark ? 20 : undefined,
             fontWeight: '800',
-            letterSpacing: netflixDark ? 0.2 : undefined,
+            letterSpacing: netflixDark ? 0.3 : undefined,
             marginRight: 12,
             minWidth: 0,
           }}

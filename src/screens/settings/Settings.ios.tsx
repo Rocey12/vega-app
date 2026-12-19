@@ -36,6 +36,7 @@ import {
 import useNavigationPreferencesStore from '../../lib/zustand/navigationPreferencesStore';
 import useThemeStore from '../../lib/zustand/themeStore';
 import {useM3Colors} from '../../theme/M3PaletteContext';
+import {isNetflixDark, NETFLIX_STYLE} from '../../theme/netflixStyle';
 import {SettingsStackParamList, TabStackParamList} from '../../App';
 import DnsPreference from './components/DnsPreference';
 import GitHubStarButton from './components/GitHubStarButton';
@@ -128,7 +129,14 @@ const Settings = ({navigation}: Props) => {
   );
 
   return (
-    <ScreenSafeArea className="bg-m3-background" edges={['left', 'right']}>
+    <ScreenSafeArea
+      className="bg-m3-background"
+      style={
+        isNetflixDark(colors.background)
+          ? {backgroundColor: NETFLIX_STYLE.background}
+          : undefined
+      }
+      edges={['left', 'right']}>
       <ScrollView
         className="h-full w-full"
         showsVerticalScrollIndicator={false}
@@ -436,9 +444,9 @@ const Settings = ({navigation}: Props) => {
                 />
               </SettingsSection>
 
-              <SettingsSection title="Vega">
+              <SettingsSection title="Nova Play">
                 <SettingsRow
-                  title="About Vega"
+                  title="About Nova Play"
                   description="Version and app details"
                   icon="information-outline"
                   onPress={() => navigation.navigate('About')}

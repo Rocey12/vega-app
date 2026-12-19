@@ -168,7 +168,7 @@ ${errorInfo?.componentStack || 'Not available'}
         return (
           <View style={{flex: 1, justifyContent: 'center', padding: 24, backgroundColor: '#121212'}}>
             <Text style={{color: 'white', fontSize: 20, marginBottom: 16}}>
-              Vega couldn’t open this time.
+              Nova Play couldn’t open this time.
             </Text>
             <Button title="Try again" onPress={this.resetError} />
           </View>

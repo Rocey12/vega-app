@@ -404,6 +404,15 @@ const MobileMediaPosterCard = React.forwardRef<View, MediaPosterCardProps>(
             padding: selected ? 4 : 0,
             paddingBottom: selected ? 8 : 0,
             overflow: selected ? 'hidden' : 'visible',
+            ...(isNetflixDark(colors.background) && !selected
+              ? {
+                  shadowColor: '#000000',
+                  shadowOffset: {width: 0, height: 4},
+                  shadowOpacity: 0.45,
+                  shadowRadius: 8,
+                  elevation: 4,
+                }
+              : null),
           }}>
           <PosterCardInner
             title={title}

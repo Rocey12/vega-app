@@ -648,9 +648,9 @@ const Settings = ({navigation}: Props) => {
                   />
                 </SettingsSection>
 
-                <SettingsSection title="Vega">
+                <SettingsSection title="Nova Play">
                   <SettingsRow
-                    title={isPlayStore ? 'About Vega' : 'About & updates'}
+                    title={isPlayStore ? 'About Nova Play' : 'About & updates'}
                     description={isPlayStore ? 'Version and app details' : 'Version, updates, and diagnostics'}
                     icon="information-outline"
                     onPress={() => navigation.navigate('About')}

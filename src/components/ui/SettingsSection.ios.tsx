@@ -1,6 +1,7 @@
 import React, {ReactNode} from 'react';
 import {StyleSheet, View} from 'react-native';
 import {useM3Colors} from '../../theme/M3PaletteContext';
+import {isNetflixDark, NETFLIX_STYLE} from '../../theme/netflixStyle';
 import AppText from './Text';
 
 interface SettingsSectionProps {
@@ -15,6 +16,7 @@ const SettingsSection = ({
   headerAction,
 }: SettingsSectionProps) => {
   const colors = useM3Colors();
+  const netflixDark = isNetflixDark(colors.background);
 
   return (
     <View style={{marginBottom: 22}}>
@@ -29,9 +31,9 @@ const SettingsSection = ({
         <AppText
           role="labelMedium"
           style={{
-            color: colors.onSurfaceVariant,
+            color: netflixDark ? NETFLIX_STYLE.textMuted : colors.onSurfaceVariant,
             textTransform: 'uppercase',
-            letterSpacing: 0.5,
+            letterSpacing: netflixDark ? 1 : 0.5,
             fontWeight: '600',
           }}>
           {title}
@@ -42,9 +44,9 @@ const SettingsSection = ({
         style={{
           borderRadius: 16,
           overflow: 'hidden',
-          backgroundColor: colors.surfaceContainerLow,
+          backgroundColor: netflixDark ? NETFLIX_STYLE.surface : colors.surfaceContainerLow,
           borderWidth: StyleSheet.hairlineWidth,
-          borderColor: colors.outlineVariant,
+          borderColor: netflixDark ? 'rgba(255, 255, 255, 0.08)' : colors.outlineVariant,
         }}>
         {children}
       </View>

@@ -7,6 +7,7 @@ import {isTV} from '../../lib/tv';
 import {TVFocusable} from '../tv';
 import AppText from './Text';
 import {rippleColor} from './rippleColor';
+import {isNetflixDark, NETFLIX_STYLE} from '../../theme/netflixStyle';
 
 import useTVNavigationStore from '../../lib/zustand/tvNavigationStore';
 import {
@@ -54,17 +55,29 @@ const SettingsRowContent = ({
           ? colors.surfaceContainerHighest
           : 'transparent',
         borderRadius: isFocused ? 12 : 0,
-        borderBottomColor: divider ? colors.outlineVariant : 'transparent',
+        borderBottomColor: divider
+          ? isNetflixDark(colors.background)
+            ? 'rgba(255, 255, 255, 0.08)'
+            : colors.outlineVariant
+          : 'transparent',
         borderBottomWidth: divider ? 1 : 0,
       }}>
       {icon ? (
         <View
           className="mr-4 h-10 w-10 items-center justify-center rounded-full"
-          style={{backgroundColor: colors.secondaryContainer}}>
+          style={{
+            backgroundColor: isNetflixDark(colors.background)
+              ? NETFLIX_STYLE.accentSoft
+              : colors.secondaryContainer,
+          }}>
           <MaterialCommunityIcons
             name={icon}
             size={21}
-            color={colors.onSecondaryContainer}
+            color={
+              isNetflixDark(colors.background)
+                ? NETFLIX_STYLE.accent
+                : colors.onSecondaryContainer
+            }
             pointerEvents="none"
           />
         </View>
@@ -86,7 +99,11 @@ const SettingsRowContent = ({
           <MaterialCommunityIcons
             name="chevron-right"
             size={22}
-            color={colors.onSurfaceVariant}
+            color={
+              isNetflixDark(colors.background)
+                ? NETFLIX_STYLE.textMuted
+                : colors.onSurfaceVariant
+            }
             pointerEvents="none"
           />
         ) : null)}

@@ -32,8 +32,75 @@ mkdir -p artifacts/ios
 workspace=$(find ios -maxdepth 1 -name '*.xcworkspace' -print -quit)
 if [[ -z "$workspace" ]]; then echo 'The iOS workspace was not generated.' >&2; exit 1; fi
 scheme=${IOS_SCHEME:-Vega}
+# AetherEngine 7.77.0 PerFrameBenchmark.swift:383 times out Swift type-checking
+# on slower CI Macs. Resolve packages to a known dir, split that expression
+# into an explicit loop (same bytes out), then archive without re-resolving.
+xcodebuild -resolvePackageDependencies -workspace "$workspace" -scheme "$scheme" \
+  -clonedSourcePackagesDirPath "$PWD/artifacts/ios/SourcePackages"
+python3 - <<'PYEOF'
+import glob, pathlib, re, sys
+pattern = re.compile(
+    r"return nals\.flatMap \{ nal in\s*"
+    r"\[UInt8\(nal\.count >> 24 & 0xFF\), UInt8\(nal\.count >> 16 & 0xFF\), UInt8\(nal\.count >> 8 & 0xFF\),\s*"
+    r"UInt8\(nal\.count & 0xFF\)\] \+ nal\s*\}")
+new = """var packet: [UInt8] = []
+        for nal in nals {
+            let count: Int = nal.count
+            packet.append(UInt8((count >> 24) & 0xFF))
+            packet.append(UInt8((count >> 16) & 0xFF))
+            packet.append(UInt8((count >> 8) & 0xFF))
+            packet.append(UInt8(count & 0xFF))
+            packet.append(contentsOf: nal)
+        }
+        return packet"""
+hits = glob.glob('artifacts/ios/SourcePackages/checkouts/*/Sources/AetherEngine/Diagnostics/PerFrameBenchmark.swift')
+if not hits:
+    sys.exit('PerFrameBenchmark.swift not found in resolved packages')
+for hit in hits:
+    path = pathlib.Path(hit)
+    text = path.read_text()
+    patched, count = pattern.subn(new, text)
+    if count:
+        path.write_text(patched)
+        print(f'Patched {hit}')
+    elif 'var packet: [UInt8] = []' in text:
+        print(f'Already patched {hit}')
+    else:
+        sys.exit(f'Expected expression not found in {hit}')
+PYEOF'
+import glob, pathlib, sys
+old = '''        return nals.flatMap { nal in
+            [UInt8(nal.count >> 24 & 0xFF), UInt8(nal.count >> 16 & 0xFF), UInt8(nal.count >> 8 & 0xFF),
+             UInt8(nal.count & 0xFF)] + nal
+        }'''
+new = '''        var packet: [UInt8] = []
+        for nal in nals {
+            let count: Int = nal.count
+            packet.append(UInt8((count >> 24) & 0xFF))
+            packet.append(UInt8((count >> 16) & 0xFF))
+            packet.append(UInt8((count >> 8) & 0xFF))
+            packet.append(UInt8(count & 0xFF))
+            packet.append(contentsOf: nal)
+        }
+        return packet'''
+hits = glob.glob('artifacts/ios/SourcePackages/checkouts/*/Sources/AetherEngine/Diagnostics/PerFrameBenchmark.swift')
+if not hits:
+    sys.exit('PerFrameBenchmark.swift not found in resolved packages')
+for hit in hits:
+    path = pathlib.Path(hit)
+    text = path.read_text()
+    if old in text:
+        path.write_text(text.replace(old, new))
+        print(f'Patched {hit}')
+    elif 'var packet: [UInt8] = []' in text:
+        print(f'Already patched {hit}')
+    else:
+        sys.exit(f'Expected expression not found in {hit}')
+PYEOF
 xcodebuild -workspace "$workspace" -scheme "$scheme" -configuration Release \
   -sdk iphoneos -destination 'generic/platform=iOS' \
+  -clonedSourcePackagesDirPath "$PWD/artifacts/ios/SourcePackages" \
+  -disableAutomaticPackageResolution \
   -archivePath "$PWD/artifacts/ios/Vega.xcarchive" \
   -resultBundlePath "$PWD/artifacts/ios/archive.xcresult" \
   archive CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \

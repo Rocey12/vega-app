@@ -77,6 +77,7 @@ xcodebuild -workspace "$workspace" -scheme "$scheme" -configuration Release \
   -resultBundlePath "$PWD/artifacts/ios/archive.xcresult" \
   archive CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
   OTHER_SWIFT_FLAGS='$(inherited) -Xfrontend -solver-expression-time-threshold=300000' \
+  SWIFT_STRICT_CONCURRENCY=minimal \
   | tee artifacts/ios/xcodebuild.log
 app=$(find artifacts/ios/Vega.xcarchive/Products/Applications -maxdepth 1 -name '*.app' -print -quit)
 if [[ -z "$app" ]]; then echo 'Archive contains no application.' >&2; exit 1; fi

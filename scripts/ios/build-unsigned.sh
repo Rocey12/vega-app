@@ -67,35 +67,6 @@ for hit in hits:
         print(f'Already patched {hit}')
     else:
         sys.exit(f'Expected expression not found in {hit}')
-PYEOF'
-import glob, pathlib, sys
-old = '''        return nals.flatMap { nal in
-            [UInt8(nal.count >> 24 & 0xFF), UInt8(nal.count >> 16 & 0xFF), UInt8(nal.count >> 8 & 0xFF),
-             UInt8(nal.count & 0xFF)] + nal
-        }'''
-new = '''        var packet: [UInt8] = []
-        for nal in nals {
-            let count: Int = nal.count
-            packet.append(UInt8((count >> 24) & 0xFF))
-            packet.append(UInt8((count >> 16) & 0xFF))
-            packet.append(UInt8((count >> 8) & 0xFF))
-            packet.append(UInt8(count & 0xFF))
-            packet.append(contentsOf: nal)
-        }
-        return packet'''
-hits = glob.glob('artifacts/ios/SourcePackages/checkouts/*/Sources/AetherEngine/Diagnostics/PerFrameBenchmark.swift')
-if not hits:
-    sys.exit('PerFrameBenchmark.swift not found in resolved packages')
-for hit in hits:
-    path = pathlib.Path(hit)
-    text = path.read_text()
-    if old in text:
-        path.write_text(text.replace(old, new))
-        print(f'Patched {hit}')
-    elif 'var packet: [UInt8] = []' in text:
-        print(f'Already patched {hit}')
-    else:
-        sys.exit(f'Expected expression not found in {hit}')
 PYEOF
 xcodebuild -workspace "$workspace" -scheme "$scheme" -configuration Release \
   -sdk iphoneos -destination 'generic/platform=iOS' \

@@ -65,6 +65,7 @@ type HomeRow = {
   posts: Post[];
   error?: string;
   deferPosts?: boolean;
+  ranked?: boolean;
 };
 
 const EMPTY_POSTS: Post[] = [];
@@ -281,6 +282,7 @@ const Home = ({}: Props) => {
             filter: item.filter,
             posts: item.Posts,
             error: item.error,
+            ranked: index === 0,
           })),
     [
       isLoading,
@@ -307,6 +309,7 @@ const Home = ({}: Props) => {
         error={item.error}
         deferPosts={item.deferPosts}
         enableHoldPreview
+        ranked={item.ranked}
       />
     ),
     [providerValue],

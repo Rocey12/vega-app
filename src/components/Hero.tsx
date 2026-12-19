@@ -826,10 +826,13 @@ const Hero = memo(
                     role={posterLike ? 'titleLargeEmphasized' : 'headlineLarge'}
                     style={{
                       color: isLight ? colors.onBackground : NETFLIX_STYLE.text,
-                      fontWeight: '800',
-                      letterSpacing: 0.2,
-                      maxWidth: 300,
+                      fontSize: !isLight && !posterLike ? 34 : undefined,
+                      fontWeight: '900',
+                      letterSpacing: !isLight ? 0.4 : 0.2,
+                      lineHeight: !isLight && !posterLike ? 38 : undefined,
+                      maxWidth: 330,
                       textAlign: 'center',
+                      textTransform: !isLight ? 'uppercase' : undefined,
                     }}>
                     {heroData?.title || hero?.title}
                   </AppText>
@@ -884,6 +887,21 @@ const Hero = memo(
                   </View>
                 ) : null}
               </Animated.View>
+            ) : null}
+
+            {!isLight && !ambientBackdrop && !posterLike && (heroData?.synopsis || heroData?.rating) ? (
+              <View style={{alignItems: 'center', marginTop: 10, maxWidth: 340}}>
+                {heroData?.rating ? (
+                  <AppText role="labelLargeEmphasized" style={{color: '#46D369', marginBottom: 4}}>
+                    {`★ ${heroData.rating}`}
+                  </AppText>
+                ) : null}
+                {heroData?.synopsis ? (
+                  <AppText numberOfLines={2} role="bodyMedium" style={{color: NETFLIX_STYLE.textSecondary, textAlign: 'center'}}>
+                    {heroData.synopsis}
+                  </AppText>
+                ) : null}
+              </View>
             ) : null}
 
             <View
@@ -966,8 +984,8 @@ const Hero = memo(
                               ? '#3A3A3A'
                               : '#282828'
                             : pressed
-                              ? NETFLIX_STYLE.accentPressed
-                              : NETFLIX_STYLE.accent,
+                              ? '#D9D9D9'
+                              : '#FFFFFF',
                         borderColor: ambientBackdrop
                           ? ambientBackdrop.ctaBorder
                           : isLight
@@ -982,17 +1000,19 @@ const Hero = memo(
                       <MaterialCommunityIcons
                         name="play"
                         size={18}
-                        color={ambientBackdrop ? ambientBackdrop.ctaText : '#FFFFFF'}
+                        color={ambientBackdrop ? ambientBackdrop.ctaText : isLight ? '#FFFFFF' : '#000000'}
                       />
                       <AppText
                         role="labelLarge"
                         style={{
                           color: ambientBackdrop
                             ? ambientBackdrop.ctaText
-                            : '#FFFFFF',
-                          fontWeight: '700',
+                            : isLight
+                              ? '#FFFFFF'
+                              : '#000000',
+                          fontWeight: '800',
                         }}>
-                        Watch now
+                        {isLight || ambientBackdrop ? 'Watch now' : 'Play'}
                       </AppText>
                     </View>
                   )}
@@ -1025,6 +1045,39 @@ const Hero = memo(
                   Watch now
                 </Button>
               )}
+              {!isLight && !ambientBackdrop && Platform.OS === 'ios' && !isTV ? (
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel="More info"
+                  onPress={openDetails}>
+                  {({pressed}) => (
+                    <View
+                      style={{
+                        alignItems: 'center',
+                        backgroundColor: pressed
+                          ? 'rgba(109,109,110,0.45)'
+                          : 'rgba(109,109,110,0.7)',
+                        borderRadius: NETFLIX_STYLE.buttonRadius,
+                        flexDirection: 'row',
+                        gap: 8,
+                        height: 48,
+                        justifyContent: 'center',
+                        paddingHorizontal: 20,
+                      }}>
+                      <MaterialCommunityIcons
+                        name="information-outline"
+                        size={20}
+                        color="#FFFFFF"
+                      />
+                      <AppText
+                        role="labelLarge"
+                        style={{color: '#FFFFFF', fontWeight: '800'}}>
+                        More Info
+                      </AppText>
+                    </View>
+                  )}
+                </Pressable>
+              ) : null}
               {showHeroLibraryButton && (
                 <HeroTopButton
                   ref={libraryRef}

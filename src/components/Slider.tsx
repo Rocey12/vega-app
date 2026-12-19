@@ -45,17 +45,61 @@ const saveRowOffset = (key: string, offset: number) => {
 
 const SliderSeparator = () => <View style={{width: 8}} />;
 
+// Giant outlined rank numeral (Netflix Top 10 style), presentation only.
+// RN has no text stroke, so offset grey copies sit behind a black fill copy.
+const TopTenRank = memo(({rank}: {rank: number}) => {
+  const label = String(rank);
+  const base = {
+    fontSize: rank === 10 ? 118 : 150,
+    fontWeight: '900' as const,
+    letterSpacing: rank === 10 ? -14 : 0,
+    lineHeight: 168,
+  };
+  return (
+    <View
+      accessibilityElementsHidden
+      importantForAccessibility="no-hide-descendants"
+      style={{
+        height: 186,
+        justifyContent: 'flex-end',
+        marginRight: rank === 10 ? -30 : -20,
+        width: rank === 10 ? 104 : 72,
+      }}>
+      {[
+        [-3, 0],
+        [3, 0],
+        [0, -3],
+        [0, 3],
+      ].map(([x, y], i) => (
+        <AppText
+          key={i}
+          style={[
+            base,
+            {color: '#595959', left: x, position: 'absolute', bottom: -14 + y},
+          ]}>
+          {label}
+        </AppText>
+      ))}
+      <AppText style={[base, {color: '#000000', bottom: -14, position: 'absolute'}]}>
+        {label}
+      </AppText>
+    </View>
+  );
+});
+
 // One memoized cell per post, so the press handler stays stable and
 // MediaPosterCard skips re-rendering when the list re-renders.
 const SliderPosterItem = memo(
   ({
     item,
+    rank,
     enableHoldPreview,
     onPressItem,
     onPreviewStart,
     onPreviewRelease,
   }: {
     item: Post;
+    rank?: number;
     enableHoldPreview: boolean;
     onPressItem: (item: Post) => void;
     onPreviewStart: (item: Post, preview: ResolvedPostPreview) => number;
@@ -98,7 +142,7 @@ const SliderPosterItem = memo(
       [onPressItem, item],
     );
 
-    return (
+    const card = (
       <MediaPosterCard
         title={item.title}
         poster={item.image}
@@ -110,6 +154,40 @@ const SliderPosterItem = memo(
         onLongPress={preview ? handleLongPress : undefined}
         onTouchRelease={preview ? handleTouchRelease : undefined}
       />
+    );
+    if (!rank) {
+      return card;
+    }
+    return (
+      <View style={{alignItems: 'flex-end', flexDirection: 'row'}}>
+        <TopTenRank rank={rank} />
+        <View>
+          {card}
+          <View
+            accessibilityElementsHidden
+            importantForAccessibility="no-hide-descendants"
+            style={{
+              backgroundColor: NETFLIX_STYLE.accent,
+              borderBottomLeftRadius: 4,
+              paddingHorizontal: 5,
+              paddingVertical: 2,
+              position: 'absolute',
+              right: 0,
+              top: 0,
+            }}>
+            <AppText
+              style={{
+                color: '#FFFFFF',
+                fontSize: 9,
+                fontWeight: '900',
+                lineHeight: 11,
+                textAlign: 'center',
+              }}>
+              {'TOP\n10'}
+            </AppText>
+          </View>
+        </View>
+      </View>
     );
   },
 );
@@ -125,6 +203,7 @@ const Slider = ({
   error,
   deferPosts = false,
   enableHoldPreview = false,
+  ranked = false,
 }: {
   isLoading: boolean;
   title: string;
@@ -136,6 +215,7 @@ const Slider = ({
   error?: string;
   deferPosts?: boolean;
   enableHoldPreview?: boolean;
+  ranked?: boolean;
 }): React.ReactElement => {
   // Explicit row providers must not subscribe recycled/offscreen rows to the
   // global selection change before Home supplies their new data.
@@ -244,9 +324,12 @@ const Slider = ({
   }, []);
 
   const renderItem = useCallback(
-    ({item}: {item: Post}) => (
+    ({item, index}: {item: Post; index: number}) => (
       <SliderPosterItem
         item={item}
+        rank={
+          ranked && netflixDark && !isTV && index < 10 ? index + 1 : undefined
+        }
         enableHoldPreview={holdPreviewEnabled}
         onPressItem={handleItemPress}
         onPreviewStart={handlePreviewStart}
@@ -258,6 +341,8 @@ const Slider = ({
       handlePreviewRelease,
       handlePreviewStart,
       holdPreviewEnabled,
+      netflixDark,
+      ranked,
     ],
   );
 
